@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ciclo Gym — treino em ciclos de 8 semanas</title>
+  <meta name="description" content="Ciclo Gym organiza seu treino de academia em ciclos de 8 semanas, com registro de cargas e acompanhamento da sua evolução.">
+  <link rel="icon" href="favicon.png">
+  <meta property="og:title" content="Ciclo Gym">
+  <meta property="og:description" content="Treino de academia em ciclos de 8 semanas, com evolução de cargas.">
+  <meta property="og:image" content="logo.png">
+  <style>
+    :root{--bg:#111418;--surface:#181C22;--line:#2C323C;--ink:#ECEFF3;--muted:#98A1AE;--accent:#6E8BFF;--accent-ink:#9DB0FF;--onaccent:#0B1020}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+    h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.02em;margin:0 0 .5em}
+    a{color:var(--accent-ink)}
+    .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+    header{padding:28px 0;display:flex;align-items:center;justify-content:space-between}
+    header img{width:44px;height:44px;border-radius:10px}
+    .brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em}
+    .hero{padding:56px 0 40px;text-align:center}
+    .hero img{width:200px;height:200px;border-radius:40px;margin-bottom:24px}
+    .hero h1{font-size:clamp(40px,7vw,64px);line-height:1}
+    .hero p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto 28px}
+    form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+    input[type=email]{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 14px;height:48px;min-width:260px;font-size:16px}
+    button{background:var(--accent);color:var(--onaccent);border:0;border-radius:10px;height:48px;padding:0 22px;font-weight:600;font-size:16px;cursor:pointer}
+    .small{color:var(--muted);font-size:13px;margin-top:12px}
+    section{padding:32px 0;border-top:1px solid var(--line)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+    .card h3{font-size:22px;color:var(--accent-ink)}
+    .card p{color:var(--muted);margin:0;font-size:15px}
+    footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+    footer nav a{margin-right:16px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="Logo Ciclo Gym"><span class="brand">CICLO GYM</span></div>
+    </header>
+
+    <div class="hero">
+      <img src="logo.png" alt="Ciclo Gym">
+      <h1>Treino em ciclos de 8 semanas</h1>
+      <p>Organize seu treino de academia, registre cada carga e veja sua evolução ciclo após ciclo. Simples, sem complicação.</p>
+      <!-- Lista de espera: os dados vão para o Netlify Forms quando o site estiver publicado -->
+      <form name="lista-espera" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="lista-espera">
+        <input type="email" name="email" placeholder="Seu melhor e-mail" required>
+        <button type="submit">Entrar na lista de espera</button>
+      </form>
+      <p class="small">Você recebe um aviso quando o app estiver disponível. Sem spam.</p>
+    </div>
+
+    <section>
+      <div class="cards">
+        <div class="card"><h3>Ciclos de 8 semanas</h3><p>Seu treino se repete em ciclos com adaptação, carga e alívio. Você sabe sempre em que semana está.</p></div>
+        <div class="card"><h3>Carga que sobe com você</h3><p>Dupla progressão: o app mostra quando é hora de aumentar a carga, com base no que você registrou.</p></div>
+        <div class="card"><h3>Seu treino, do seu jeito</h3><p>Monte sua série do zero ou comece por uma série pronta. Troque exercícios quando precisar.</p></div>
+        <div class="card"><h3>Saúde no mesmo lugar</h3><p>Check-in diário, água e medicamentos que você cadastra. Tudo registrado por você, sem diagnóstico.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Não é app médico</h2>
+      <p style="color:var(--muted)">O Ciclo Gym ajuda a organizar seu treino e registrar seus dados. Ele não diagnostica, não prescreve e não promete resultados. Em caso de sintomas, procure um médico.</p>
+    </section>
+
+    <footer>
+      <nav>
+        <a href="politica-de-privacidade.html">Política de privacidade</a>
+        <a href="termos-de-uso.html">Termos de uso</a>
+        <a href="mailto:contato@ciclogym.com.br">contato@ciclogym.com.br</a>
+      </nav>
+      <p style="margin-top:12px">© 2026 Ciclo Gym. Todos os direitos reservados.</p>
+    </footer>
+  </div>
+</body>
+</html>

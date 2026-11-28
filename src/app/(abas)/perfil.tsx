@@ -69,6 +69,11 @@ export default function Perfil() {
       <View style={{ gap: 6 }}>
         <T v="rotulo">Treino</T>
         <Linha titulo="Minha série" valor={serie} onPress={() => router.push('/treino')} />
+        <Linha titulo="Montar série própria" valor={pro ? undefined : 'Pro'} onPress={() => router.push('/montar')} />
+      </View>
+      <View style={{ gap: 6 }}>
+        <T v="rotulo">Saúde</T>
+        <Linha titulo="Medicamentos" onPress={() => router.push('/medicamentos')} />
       </View>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
         <Campo rotulo="Meta de água (litros)" value={meta} onChangeText={setMeta} onBlur={salvarMeta} keyboardType="decimal-pad" />
@@ -79,7 +84,7 @@ export default function Perfil() {
         <Linha titulo="Sair" onPress={() => supabase.auth.signOut()} />
         <Linha titulo="Excluir conta e dados" perigo onPress={excluir} />
       </View>
-      <T v="pequeno">Medicamentos, Apple Saúde e Health Connect chegam nas próximas atualizações.</T>
+      <T v="pequeno">Apple Saúde e Health Connect chegam nas próximas atualizações.</T>
     </Tela>
   );
 }

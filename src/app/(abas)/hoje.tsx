@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { aguaDe, checkinDe, ehPro, hojeISO, itensDoTreino, perfil, posicaoCiclo, registrarAgua, semaforoUltimos7, serieAtiva, treinoDoDia, type Checkin, type ItemTreino, type Treino } from '@/lib/dados';
+import { dosesDoDia, desmarcarTomada, listarMedicamentos, marcarTomada, tomadasDoDia, type Medicamento, type Tomada } from '@/lib/medicamentos';
 import { cor, fonte, texto } from '@/lib/tema';
 import { Botao, Cartao, Dica, PontoSemaforo, T, Tela } from '@/components/ui';
 import { Icone } from '@/components/Icone';
@@ -19,6 +20,22 @@ export default function Hoje() {
   const [semanaLeve, setSemanaLeve] = useState(false);
   const [pro, setPro] = useState(false);
   const [dicaFechada, setDicaFechada] = useState(false);
+  const [doses, setDoses] = useState<{ med: Medicamento; hora: string; previsto: string; tomada?: Tomada }[]>([]);
+
+  async function carregarDoses() {
+    const hoje = hojeISO();
+    const [meds, tomadas] = await Promise.all([listarMedicamentos(), tomadasDoDia(hoje)]);
+    setDoses(dosesDoDia(meds, hoje).map((d) => ({
+      ...d,
+      tomada: tomadas.find((t) => t.medicamento_id === d.med.id && t.previsto_para && new Date(t.previsto_para).getTime() === new Date(d.previsto).getTime()),
+    })));
+  }
+
+  async function alternarDose(d: (typeof doses)[number]) {
+    if (d.tomada) await desmarcarTomada(d.tomada.id);
+    else await marcarTomada(d.med.id, d.previsto);
+    await carregarDoses();
+  }
 
   useFocusEffect(useCallback(() => {
     (async () => {
@@ -32,6 +49,7 @@ export default function Hoje() {
       setCheckin(c); setAgua(a); setMeta(p?.meta_agua_ml ?? 2500); setPro(isPro);
       const am = sem.filter((x) => x.semaforo === 'amarelo').length, vm = sem.filter((x) => x.semaforo === 'vermelho').length;
       setSemanaLeve(am >= 3 || vm >= 2);
+      await carregarDoses();
     })();
   }, []));
 
@@ -96,6 +114,28 @@ export default function Hoje() {
       ) : (
         <Cartao><T>Nenhuma série ativa.</T><Botao titulo="Escolher série" onPress={() => router.push('/perguntas')} /></Cartao>
       )}
+
+      {doses.length ? (
+        <Cartao style={{ gap: 10 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <T v="rotulo">Medicamentos de hoje</T>
+            <T v="pequeno">{doses.filter((d) => d.tomada).length} de {doses.length}</T>
+          </View>
+          {doses.map((d) => (
+            <Pressable key={`${d.med.id}-${d.hora}`} onPress={() => alternarDose(d)} accessibilityRole="checkbox" accessibilityState={{ checked: !!d.tomada }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 }}>
+              <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: d.tomada ? cor.accent : cor.lineStrong, backgroundColor: d.tomada ? cor.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                {d.tomada ? <T style={{ color: cor.onAccent, fontSize: 13, fontFamily: fonte.sansSemi }}>✓</T> : null}
+              </View>
+              <View style={{ flex: 1 }}>
+                <T style={{ fontSize: 15, textDecorationLine: d.tomada ? 'line-through' : 'none', color: d.tomada ? cor.inkMuted : cor.ink }}>{d.med.nome}{d.med.dose_texto ? ` · ${d.med.dose_texto}` : ''}</T>
+              </View>
+              <Text style={{ fontFamily: fonte.displaySemi, fontSize: 16, color: cor.inkMuted }}>{d.hora}</Text>
+            </Pressable>
+          ))}
+          <Botao titulo="Gerenciar medicamentos" nivel="discreto" onPress={() => router.push('/medicamentos')} />
+        </Cartao>
+      ) : null}
 
       <Cartao style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
