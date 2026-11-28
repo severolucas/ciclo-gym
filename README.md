@@ -2,6 +2,12 @@
 
 App de treino em ciclos de 8 semanas, com a saúde junto. Android e iOS com o mesmo código (Expo SDK 58 + Expo Router), dados no Supabase.
 
+## Rodar no celular sem instalar nada no computador (Codespaces)
+
+1. No GitHub, abra o repositório e clique em **Code › Codespaces › Create codespace on main**.
+2. Espere a instalação terminar no terminal de baixo (alguns minutos na primeira vez).
+3. No terminal, rode `npm run celular` e leia o QR code com a câmera do celular (abre no Expo Go).
+
 ## Rodar no celular (Expo Go)
 
 1. Instale o **Node.js 20 ou mais novo** no computador e o app **Expo Go** no celular (Play Store ou App Store).

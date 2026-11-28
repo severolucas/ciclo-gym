@@ -1,0 +1,8 @@
+{
+  "name": "Ciclo Gym",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm install && npm install --no-save @expo/ngrok@^4.1.0",
+  "forwardPorts": [8081],
+  "portsAttributes": { "8081": { "label": "Expo", "onAutoForward": "silent" } },
+  "customizations": { "codespaces": { "openFiles": ["README.md"] } }
+}
