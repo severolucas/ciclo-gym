@@ -14,6 +14,7 @@ export default function Perguntas() {
   const [dias, setDias] = useState(3);
   const [local, setLocal] = useState('academia');
   const [tempo, setTempo] = useState(60);
+  const [semanas, setSemanas] = useState(8); // 0 = não sei
   const [prontas, setProntas] = useState<Pronta[]>([]);
   const [escolhida, setEscolhida] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
@@ -29,7 +30,7 @@ export default function Perguntas() {
     if (!serieId) return;
     setSalvando(true); setErro(null);
     const uid = await usuarioId();
-    await supabase.from('perfis').update({ foco, experiencia: exp, dias_semana: dias, local_treino: local, tempo_treino_min: tempo }).eq('id', uid!);
+    await supabase.from('perfis').update({ foco, experiencia: exp, dias_semana: dias, local_treino: local, tempo_treino_min: tempo, semanas_ciclo_habitual: semanas || null }).eq('id', uid!);
     const { error } = await supabase.rpc('copiar_serie_pronta', { p_serie: serieId });
     setSalvando(false);
     if (error) { setErro('Não foi possível criar sua série agora. Tente de novo.'); return; }
@@ -68,6 +69,11 @@ export default function Perguntas() {
       <View style={{ gap: 8 }}>
         <T v="subtitulo">Tempo por treino</T>
         <Segmento opcoes={[30, 45, 60, 75].map((n) => ({ v: n, t: `${n} min` }))} valor={tempo} onChange={setTempo} />
+      </View>
+      <View style={{ gap: 8 }}>
+        <T v="subtitulo">Quantas semanas você costuma manter o mesmo treino?</T>
+        <Segmento opcoes={[{ v: 4, t: '4' }, { v: 6, t: '6' }, { v: 8, t: '8' }, { v: 12, t: '12' }, { v: 0, t: 'Não sei' }]} valor={semanas} onChange={setSemanas} />
+        <T v="pequeno">Só para entender sua rotina. Por enquanto, todo ciclo tem 8 semanas.</T>
       </View>
       <View style={{ gap: 8 }}>
         <T v="subtitulo">Série para começar</T>
