@@ -5,69 +5,300 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ciclo Gym — treino em ciclos de 8 semanas</title>
   <meta name="description" content="Ciclo Gym organiza seu treino de academia em ciclos de 8 semanas, com registro de cargas e acompanhamento da sua evolução.">
-  <link rel="icon" href="favicon.png">
+  <meta name="theme-color" content="#111418">
   <meta property="og:title" content="Ciclo Gym">
   <meta property="og:description" content="Treino de academia em ciclos de 8 semanas, com evolução de cargas.">
   <meta property="og:image" content="logo.png">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
   <style>
-    :root{--bg:#111418;--surface:#181C22;--line:#2C323C;--ink:#ECEFF3;--muted:#98A1AE;--accent:#6E8BFF;--accent-ink:#9DB0FF;--onaccent:#0B1020}
+    /* Tokens do design system Ciclo Gym (tema escuro; claro abaixo) */
+    :root{
+      --bg:#111418; --surface:#181C22; --surface-2:#20252D; --line:#2C323C; --line-strong:#5F6978;
+      --ink:#ECEFF3; --ink-muted:#98A1AE; --accent:#6E8BFF; --accent-ink:#9DB0FF; --accent-soft:#232C52; --on-accent:#0B1020;
+      --good:#3DBE7A; --warn:#E2B33F; --bad:#EF5A5F;
+      --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px;
+      --radius-md:10px; --radius-lg:16px; --radius-pill:999px;
+      --control-md:40px; --control-lg:48px;
+      --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+      --font-sans:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#EDF0F4; --line:#D9DEE6; --line-strong:#8A93A1;
+        --ink:#12161C; --ink-muted:#586272; --accent:#2D4FE0; --accent-ink:#2440C2; --accent-soft:#E4E9FD; --on-accent:#FFFFFF;
+      }
+    }
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
-    h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.02em;margin:0 0 .5em}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:22px;font-weight:400}
+    h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0;letter-spacing:0}
+    h1{font-size:44px;line-height:44px}
+    h2{font-size:32px;line-height:34px;margin-bottom:var(--space-4)}
+    h3{font-size:22px;line-height:26px;font-weight:600;margin-bottom:var(--space-2)}
+    p{margin:0}
     a{color:var(--accent-ink)}
-    .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-    header{padding:28px 0;display:flex;align-items:center;justify-content:space-between}
-    header img{width:44px;height:44px;border-radius:10px}
-    .brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em}
-    .hero{padding:56px 0 40px;text-align:center}
-    .hero img{width:200px;height:200px;border-radius:40px;margin-bottom:24px}
-    .hero h1{font-size:clamp(40px,7vw,64px);line-height:1}
-    .hero p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto 28px}
-    form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-    input[type=email]{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0 14px;height:48px;min-width:260px;font-size:16px}
-    button{background:var(--accent);color:var(--onaccent);border:0;border-radius:10px;height:48px;padding:0 22px;font-weight:600;font-size:16px;cursor:pointer}
-    .small{color:var(--muted);font-size:13px;margin-top:12px}
-    section{padding:32px 0;border-top:1px solid var(--line)}
-    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
-    .card h3{font-size:22px;color:var(--accent-ink)}
-    .card p{color:var(--muted);margin:0;font-size:15px}
-    footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-    footer nav a{margin-right:16px}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .wrap{max-width:960px;margin:0 auto;padding:0 var(--space-4)}
+    .small{font-size:13px;line-height:18px;color:var(--ink-muted)}
+    .muted{color:var(--ink-muted)}
+
+    /* Cabeçalho e logo */
+    header{padding:var(--space-6) 0;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+    .logo{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;color:var(--ink)}
+    .logo img{width:40px;height:40px;border-radius:10px}
+    .wordmark{font-family:var(--font-display);font-size:22px;line-height:24px}
+    .wordmark b{font-weight:700}
+    .wordmark span{font-weight:500;opacity:.6}
+    nav.top a{color:var(--ink-muted);text-decoration:none;font-size:14px;margin-left:var(--space-4)}
+    nav.top a:hover{color:var(--ink)}
+
+    /* Hero */
+    .hero{padding:var(--space-8) 0 var(--space-8);display:grid;gap:var(--space-8);align-items:center;grid-template-columns:1.1fr .9fr}
+    .hero h1{margin-bottom:var(--space-4)}
+    .hero .lead{font-size:18px;line-height:26px;color:var(--ink-muted);max-width:520px;margin-bottom:var(--space-6)}
+    .hero-logo{display:flex;justify-content:center}
+    .hero-logo img{width:100%;max-width:300px;height:auto;border-radius:48px}
+    .tag{display:inline-block;font-size:12px;line-height:16px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:var(--radius-pill);padding:4px 12px;margin-bottom:var(--space-4)}
+
+    /* Botões e campos */
+    .actions{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:var(--control-lg);padding:0 var(--space-6);border-radius:var(--radius-md);background:var(--accent);color:var(--on-accent);font:600 15px/20px var(--font-sans);text-decoration:none;border:0;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
+    .field{height:var(--control-lg);min-width:240px;flex:1;padding:0 var(--space-4);border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);font:400 16px var(--font-sans)}
+    .field::placeholder{color:var(--ink-muted)}
+    .waitlist{margin-top:var(--space-6)}
+    .waitlist .actions{max-width:520px}
+
+    /* Ciclo de 8 semanas (ilustração) */
+    .cycle{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4)}
+    .cycle-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-3)}
+    .cycle-head .label{font-size:12px;line-height:16px;font-weight:600;color:var(--ink-muted)}
+    .weeks{display:grid;grid-template-columns:repeat(8,1fr);gap:var(--space-2)}
+    .week{height:88px;border-radius:var(--radius-md);background:var(--surface-2);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--space-2);gap:4px}
+    .week i{display:block;height:6px;border-radius:var(--radius-pill);background:var(--line-strong);opacity:.6}
+    .week.done i{background:var(--accent);opacity:1}
+    .week.now{box-shadow:inset 0 0 0 2px var(--accent)}
+    .week-num{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:24px;margin-top:auto}
+    .cycle-foot{margin-top:var(--space-3)}
+
+    /* Seções */
+    section{padding:var(--space-8) 0;border-top:1px solid var(--line)}
+    .intro{max-width:600px;margin-bottom:var(--space-6)}
+    .steps{display:grid;gap:var(--space-4);grid-template-columns:repeat(3,1fr)}
+    .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-4)}
+    .step .n{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:44px;color:var(--accent-ink);margin-bottom:var(--space-3)}
+    .step p{color:var(--ink-muted)}
+
+    .features{display:grid;gap:var(--space-4);grid-template-columns:repeat(2,1fr)}
+    .feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-6)}
+    .feature p{color:var(--ink-muted)}
+
+    /* Planos */
+    .plans{display:grid;gap:var(--space-4);grid-template-columns:repeat(2,1fr)}
+    .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-3)}
+    .plan.pro{box-shadow:inset 0 0 0 1px var(--accent)}
+    .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}
+    .plan li{padding-left:var(--space-6);position:relative;color:var(--ink-muted)}
+    .plan li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:var(--radius-pill);background:var(--accent)}
+    .plan.free li::before{background:var(--line-strong)}
+    .price{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:44px}
+    .price small{font:500 15px/20px var(--font-sans);color:var(--ink-muted);margin-left:4px}
+    .prices{display:grid;gap:var(--space-2);grid-template-columns:repeat(3,1fr);margin-top:var(--space-2)}
+    .prices div{background:var(--surface-2);border-radius:var(--radius-md);padding:var(--space-3)}
+    .prices b{display:block;font-family:var(--font-display);font-weight:700;font-size:20px;line-height:24px}
+    .prices span{font-size:13px;line-height:18px;color:var(--ink-muted)}
+
+    /* Dúvidas */
+    details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin-bottom:var(--space-2)}
+    summary{cursor:pointer;font-weight:600;list-style-position:inside}
+    details p{color:var(--ink-muted);margin-top:var(--space-2)}
+
+    /* Aviso */
+    .notice{background:var(--surface);border:1px solid var(--line);border-left:0;border-radius:var(--radius-lg);padding:var(--space-6)}
+    .notice p{color:var(--ink-muted);margin-top:var(--space-2)}
+
+    footer{padding:var(--space-8) 0;border-top:1px solid var(--line);color:var(--ink-muted);font-size:14px;line-height:20px}
+    footer nav a{margin-right:var(--space-4)}
+    footer p+p{margin-top:var(--space-2)}
+
+    @media (max-width:760px){
+      h1{font-size:40px;line-height:40px}
+      .hero{grid-template-columns:1fr;padding-top:var(--space-6)}
+      .hero-logo{order:-1}
+      .hero-logo img{max-width:200px}
+      .steps,.features,.plans{grid-template-columns:1fr}
+      .prices{grid-template-columns:1fr}
+      nav.top{display:none}
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="Logo Ciclo Gym"><span class="brand">CICLO GYM</span></div>
+      <a class="logo" href="index.html" aria-label="Ciclo Gym, início">
+        <img src="logo.png" alt="">
+        <span class="wordmark"><b>Ciclo</b> <span>Gym</span></span>
+      </a>
+      <nav class="top" aria-label="Principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
     </header>
 
-    <div class="hero">
-      <img src="logo.png" alt="Ciclo Gym">
-      <h1>Treino em ciclos de 8 semanas</h1>
-      <p>Organize seu treino de academia, registre cada carga e veja sua evolução ciclo após ciclo. Simples, sem complicação.</p>
-      <!-- Lista de espera: os dados vão para o Netlify Forms quando o site estiver publicado -->
-      <form name="lista-espera" method="POST" data-netlify="true">
-        <input type="hidden" name="form-name" value="lista-espera">
-        <input type="email" name="email" placeholder="Seu melhor e-mail" required>
-        <button type="submit">Entrar na lista de espera</button>
-      </form>
-      <p class="small">Você recebe um aviso quando o app estiver disponível. Sem spam.</p>
-    </div>
-
-    <section>
-      <div class="cards">
-        <div class="card"><h3>Ciclos de 8 semanas</h3><p>Seu treino se repete em ciclos com adaptação, carga e alívio. Você sabe sempre em que semana está.</p></div>
-        <div class="card"><h3>Carga que sobe com você</h3><p>Dupla progressão: o app mostra quando é hora de aumentar a carga, com base no que você registrou.</p></div>
-        <div class="card"><h3>Seu treino, do seu jeito</h3><p>Monte sua série do zero ou comece por uma série pronta. Troque exercícios quando precisar.</p></div>
-        <div class="card"><h3>Saúde no mesmo lugar</h3><p>Check-in diário, água e medicamentos que você cadastra. Tudo registrado por você, sem diagnóstico.</p></div>
+    <main>
+      <div class="hero">
+        <div>
+          <span class="tag">Em breve</span>
+          <h1>Treino de academia em ciclos de 8 semanas</h1>
+          <p class="lead">Monte seu treino, registre cada carga e veja sua evolução ciclo após ciclo. Você sempre sabe em que semana está.</p>
+          <div class="waitlist">
+            <form name="lista-espera" method="POST">
+              <div class="actions">
+                <input class="field" type="email" name="email" placeholder="Seu melhor e-mail" required aria-label="Seu melhor e-mail">
+                <button class="btn" type="submit">Entrar na lista de espera</button>
+              </div>
+            </form>
+            <p class="small" style="margin-top:var(--space-2)">Você recebe um aviso quando o app estiver disponível.</p>
+          </div>
+        </div>
+        <div class="hero-logo">
+          <img src="logo.png" alt="Logo Ciclo Gym">
+        </div>
       </div>
-    </section>
 
-    <section>
-      <h2>Não é app médico</h2>
-      <p style="color:var(--muted)">O Ciclo Gym ajuda a organizar seu treino e registrar seus dados. Ele não diagnostica, não prescreve e não promete resultados. Em caso de sintomas, procure um médico.</p>
-    </section>
+      <div class="cycle" aria-label="Exemplo de ciclo de 8 semanas">
+        <div class="cycle-head">
+          <h3 style="margin:0">Exemplo de ciclo</h3>
+          <span class="label">Semana 4 de 8</span>
+        </div>
+        <div class="weeks">
+          <div class="week done"><i></i><i></i><span class="week-num">1</span></div>
+          <div class="week done"><i></i><i></i><span class="week-num">2</span></div>
+          <div class="week done"><i></i><i></i><span class="week-num">3</span></div>
+          <div class="week now"><i></i><span class="week-num">4</span></div>
+          <div class="week"><i></i><span class="week-num">5</span></div>
+          <div class="week"><i></i><span class="week-num">6</span></div>
+          <div class="week"><i></i><span class="week-num">7</span></div>
+          <div class="week"><i></i><span class="week-num">8</span></div>
+        </div>
+        <p class="small cycle-foot">Ilustração do formato do ciclo. O app mostra o seu progresso com os seus dados.</p>
+      </div>
+
+      <section id="como-funciona">
+        <div class="intro">
+          <h2>Como funciona</h2>
+          <p class="muted">Três passos para treinar com registro, sem planilha.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="n">1</div>
+            <h3>Escolha sua série</h3>
+            <p>Comece por uma série pronta ou monte a sua do zero, com os exercícios e as séries que você faz.</p>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <h3>Treine e registre</h3>
+            <p>Anote a carga e as repetições de cada série. O registro leva poucos segundos, sem sair da tela do treino.</p>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <h3>Veja a evolução</h3>
+            <p>Acompanhe suas cargas ciclo após ciclo. Você vê o que subiu e o que ainda precisa de tempo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="intro">
+          <h2>Feito para treinar com constância</h2>
+          <p class="muted">Ciclos de 8 semanas com começo, meio e fim. Você não precisa adivinhar o próximo passo.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <h3>Ciclos de 8 semanas</h3>
+            <p>Seu treino se repete em ciclos. Você sabe a semana em que está e o que vem a seguir.</p>
+          </div>
+          <div class="feature">
+            <h3>Sugestão de carga</h3>
+            <p>No Pro, o app sugere quando subir a carga, com base no que você registrou nas séries.</p>
+          </div>
+          <div class="feature">
+            <h3>Evolução e recordes</h3>
+            <p>No Pro, gráficos por exercício, recordes e um resumo no fechamento de cada ciclo.</p>
+          </div>
+          <div class="feature">
+            <h3>Troca de exercícios</h3>
+            <p>Troque um exercício quando precisar, sem perder o registro do que você já fez.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="planos">
+        <div class="intro">
+          <h2>Planos</h2>
+          <p class="muted">Treinar e registrar é grátis. O Pro adiciona sugestões, evolução e dicas.</p>
+        </div>
+        <div class="plans">
+          <div class="plan free">
+            <h3>Grátis</h3>
+            <p class="price">R$ 0</p>
+            <ul>
+              <li>Séries prontas para começar</li>
+              <li>Registro de cargas e repetições</li>
+              <li>Troca de exercícios</li>
+            </ul>
+          </div>
+          <div class="plan pro">
+            <h3>Pro</h3>
+            <p class="price">R$ 9,90<small>por mês</small></p>
+            <ul>
+              <li>Sugestão de carga</li>
+              <li>Evolução por exercício e recordes</li>
+              <li>Dicas e fechamento de ciclo</li>
+              <li>Série própria montada por você</li>
+            </ul>
+            <div class="prices">
+              <div><b>R$ 19,90</b><span>a cada 3 meses</span></div>
+              <div><b>R$ 69,90</b><span>por ano</span></div>
+              <div><b>7 dias</b><span>grátis para testar</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="duvidas">
+        <div class="intro">
+          <h2>Dúvidas</h2>
+        </div>
+        <details>
+          <summary>Preciso pagar para usar?</summary>
+          <p>Não. Você pode treinar e registrar no plano grátis. O Pro é opcional e traz as sugestões de carga e a evolução.</p>
+        </details>
+        <details>
+          <summary>O app substitui acompanhamento médico ou de educador físico?</summary>
+          <p>Não. O Ciclo Gym ajuda a organizar seu treino e registrar seus dados. Ele não diagnostica, não prescreve e não promete resultados.</p>
+        </details>
+        <details>
+          <summary>Onde vou usar o app?</summary>
+          <p>O app será para Android e iPhone. Ainda não está publicado nas lojas.</p>
+        </details>
+        <details>
+          <summary>Meus dados estão seguros?</summary>
+          <p>Seus dados são tratados conforme a LGPD. Veja a <a href="politica-de-privacidade.html">política de privacidade</a> para saber o que coletamos e por quê.</p>
+        </details>
+      </section>
+
+      <section>
+        <div class="notice">
+          <h3>Não é app médico</h3>
+          <p>O Ciclo Gym não diagnostica, não prescreve e não substitui seu médico. Em caso de sintomas, procure um profissional de saúde.</p>
+        </div>
+      </section>
+    </main>
 
     <footer>
       <nav>
@@ -75,7 +306,7 @@
         <a href="termos-de-uso.html">Termos de uso</a>
         <a href="mailto:contato@ciclogym.com.br">contato@ciclogym.com.br</a>
       </nav>
-      <p style="margin-top:12px">© 2026 Ciclo Gym. Todos os direitos reservados.</p>
+      <p>© 2026 Ciclo Gym. Todos os direitos reservados.</p>
     </footer>
   </div>
 </body>
