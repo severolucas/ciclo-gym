@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Definir senha — Ciclo Gym</title>
+  <meta name="theme-color" content="#111418">
+  <link rel="icon" href="favicon.png">
+  <style>
+    :root{ --bg:#111418; --surface:#181C22; --line:#2C323C; --ink:#ECEFF3; --ink-muted:#98A1AE; --accent:#6E8BFF; --on-accent:#0B1020; --erro:#FF7A7A; }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+    main{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+    h1{font-size:22px;margin:0 0 8px}
+    p{color:var(--ink-muted);font-size:15px;line-height:1.5;margin:0 0 20px}
+    label{display:block;font-size:14px;margin-bottom:6px}
+    input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;margin-bottom:14px}
+    button{width:100%;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:16px;font-weight:600;cursor:pointer}
+    button:disabled{opacity:.6;cursor:default}
+    .msg{margin-top:14px;font-size:14px;min-height:20px}
+    .erro{color:var(--erro)}
+    .ok{color:var(--accent)}
+    [hidden]{display:none !important}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Definir senha</h1>
+    <p id="intro">Abra o link recebido por e-mail para continuar.</p>
+
+    <form id="form" hidden>
+      <label for="senha">Nova senha (mínimo de 8 caracteres)</label>
+      <input id="senha" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="confirma">Repita a senha</label>
+      <input id="confirma" type="password" autocomplete="new-password" minlength="8" required>
+      <button id="botao" type="submit">Salvar senha</button>
+    </form>
+
+    <div id="msg" class="msg" role="status"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Chave pública (publishable) do Supabase: pode ficar no código. Os dados são protegidos pelo RLS.
+    const SUPABASE_URL = 'https://qamwwzertflrvuhpusjm.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_x4W3fztcL0McML98m66FxQ_RIOgLxLA';
+
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { detectSessionInUrl: true, persistSession: false, autoRefreshToken: false }
+    });
+
+    const form = document.getElementById('form');
+    const msg = document.getElementById('msg');
+    const botao = document.getElementById('botao');
+    const intro = document.getElementById('intro');
+
+    function mostrar(texto, tipo) {
+      msg.textContent = texto;
+      msg.className = 'msg ' + (tipo || '');
+    }
+
+    // Quando o link do e-mail é aberto, o Supabase cria a sessão a partir da URL.
+    sb.auth.onAuthStateChange((evento, sessao) => {
+      if (sessao && (evento === 'PASSWORD_RECOVERY' || evento === 'SIGNED_IN' || evento === 'INITIAL_SESSION')) {
+        form.hidden = false;
+        intro.textContent = 'Escolha a senha da sua conta Ciclo Gym.';
+      }
+    });
+
+    // Se a sessão já foi criada antes do listener, verifica de novo.
+    sb.auth.getSession().then(({ data }) => {
+      if (data && data.session) {
+        form.hidden = false;
+        intro.textContent = 'Escolha a senha da sua conta Ciclo Gym.';
+      } else {
+        mostrar('Link inválido ou expirado. Peça um novo e-mail de acesso.', 'erro');
+      }
+    });
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const senha = document.getElementById('senha').value;
+      const confirma = document.getElementById('confirma').value;
+
+      if (senha.length < 8) return mostrar('A senha precisa ter pelo menos 8 caracteres.', 'erro');
+      if (senha !== confirma) return mostrar('As senhas não são iguais.', 'erro');
+
+      botao.disabled = true;
+      mostrar('Salvando...');
+      const { error } = await sb.auth.updateUser({ password: senha });
+      botao.disabled = false;
+
+      if (error) return mostrar('Não foi possível salvar a senha. Peça um novo e-mail e tente de novo.', 'erro');
+
+      form.hidden = true;
+      await sb.auth.signOut();
+      mostrar('Senha salva. Agora você já pode entrar no app Ciclo Gym com seu e-mail e essa senha.', 'ok');
+    });
+  </script>
+</body>
+</html>
