@@ -1,0 +1,60 @@
+# Ciclo Gym: monta o Android (.aab) assinado e envia como rascunho ao Teste fechado da Google Play.
+# Antes, uma vez só (feito pelo Lucas, na Codemagic — chaves nunca no chat nem neste repositório):
+#   Teams → Code signing identities → Android keystores → enviar a chave NOVA do Ciclo Gym
+#   com o nome "ciclo_gym_envio" (não reutilizar a do Visits Go).
+#   Teams → Global variables/groups → grupo "google_play" com GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+#   (JSON da conta de serviço do Google Cloud, com acesso ao app Ciclo Gym no Play Console).
+workflows:
+  android-play:
+    name: Ciclo Gym Android → arquivo .aab para a Google Play
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: 22
+      java: 17
+      android_signing:
+        - ciclo_gym_envio
+      groups:
+        - google_play
+      vars:
+        PACKAGE_NAME: app.ciclogym
+    triggering:
+      events: []   # só monta quando alguém manda montar
+    scripts:
+      - name: Instalar pacotes
+        script: npm ci
+      - name: Gerar o projeto Android (Expo, sem ios)
+        script: npx expo prebuild --platform android --no-install
+      - name: Ligar a assinatura da chave de envio ao gradle
+        script: |
+          cat >> android/app/build.gradle <<'EOF'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("CM_KEYSTORE_PATH"))
+                      storePassword System.getenv("CM_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("CM_KEY_ALIAS")
+                      keyPassword System.getenv("CM_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          EOF
+      - name: Montar o app (.aab) assinado
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+      - android/app/build/outputs/mapping/release/mapping.txt
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: alpha
+        submit_as_draft: true

@@ -29,10 +29,15 @@ Run lint and typecheck before declaring any task done.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
-## Building with EAS
+## Building with Codemagic
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+Builds são feitas na Codemagic (mesma conta do Visits Go), não com EAS. O arquivo `codemagic.yaml` na raiz define os workflows.
+
+- Android: workflow `android-play` monta o `.aab` assinado com a chave `ciclo_gym_envio` e envia como rascunho ao teste fechado da Google Play (faixa `alpha`).
+- Chaves de assinatura, senhas e o JSON da conta de serviço do Google ficam somente na Codemagic (Teams → Code signing identities e grupo `google_play`). Nunca no repositório, no chat ou em arquivos.
+- O pacote Android é `app.ciclogym`. iOS ainda não tem workflow.
+- Para testar, o build precisa ser disparado manualmente na Codemagic; o `triggering` está vazio de propósito.
+- Expo: o `codemagic.yaml` roda `npx expo prebuild --platform android`, então `android/` é gerado no build e não editado à mão.
 
 ## Rules
 
