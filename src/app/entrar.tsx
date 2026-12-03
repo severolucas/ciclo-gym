@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { supabase } from '@/lib/supabase';
 import { cor, fonte } from '@/lib/tema';
 import { Botao, Campo, CampoSenha, T, Tela } from '@/components/ui';
+import { Icone } from '@/components/Icone';
 import { Desafio } from '@/components/Desafio';
 import { Logo } from '@/components/Logo';
 
@@ -12,6 +13,7 @@ type Acao = (token: string) => void;
 export default function Entrar() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [lembrar, setLembrar] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [desafio, setDesafio] = useState<Acao | null>(null);
@@ -28,8 +30,8 @@ export default function Entrar() {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha, options: { captchaToken: token } });
     setCarregando(false);
     if (error) { setErro(traduzir(error.message)); return; }
-    // Lembrar senha: sempre ligado por padrão (a sessão fica salva no aparelho)
-    localStorage.setItem('lembrar_login', '1');
+    // Lembrar senha: se desligado, a sessão não fica salva ao fechar o app
+    localStorage.setItem('lembrar_login', lembrar ? '1' : '0');
     router.replace('/');
   }
 
@@ -43,7 +45,14 @@ export default function Entrar() {
         </View>
         <Campo rotulo="E-mail" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" placeholder="voce@email.com" />
         <CampoSenha rotulo="Senha" value={senha} onChangeText={setSenha} autoComplete="current-password" placeholder="Sua senha" />
-        <View style={{ alignItems: 'flex-end' }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Pressable onPress={() => setLembrar(!lembrar)} accessibilityRole="checkbox" accessibilityState={{ checked: lembrar }} hitSlop={8}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View style={{ width: 20, height: 20, borderRadius: 5, borderWidth: 1.5, borderColor: lembrar ? cor.accent : cor.lineStrong, backgroundColor: lembrar ? cor.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+              {lembrar ? <Icone nome="check" tamanho={14} cor={cor.onAccent} /> : null}
+            </View>
+            <T v="rotulo" style={{ color: cor.ink }}>Lembrar senha</T>
+          </Pressable>
           <Pressable onPress={() => router.push('/esqueci-senha')} accessibilityRole="button" hitSlop={8}>
             <T v="rotulo" style={{ color: cor.accentInk }}>Esqueci minha senha</T>
           </Pressable>
