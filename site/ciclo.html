@@ -50,13 +50,13 @@
     .eyebrow{display:inline-block;font-size:12px;line-height:16px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:4px 12px;margin-bottom:16px}
     .hero p{font-size:18px;line-height:26px;color:var(--ink-muted);max-width:620px;margin-top:16px}
 
-    /* Trilha dos 8 semanas */
+    /* Trilha do ciclo (duração escolhida pelo usuário) */
     .track{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;overflow:hidden}
     .track-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}
     .progress{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-bottom:24px}
     .progress i{display:block;height:100%;width:50%;border-radius:999px;background:var(--accent);transform-origin:left;animation:grow 1.2s ease-out both}
     @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-    .weeks{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+    .weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
     .wk{position:relative;border-radius:12px;background:var(--surface-2);min-height:112px;padding:12px 8px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s ease}
     .wk:hover{transform:translateY(-2px)}
     .wk .n{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:32px}
@@ -66,7 +66,7 @@
     .wk.now{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
     .wk.now .n{color:var(--accent-ink)}
     .wk.now::after{content:"Você está aqui";position:absolute;left:50%;transform:translateX(-50%);top:-30px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:4px 10px}
-    .phases{display:grid;grid-template-columns:3fr 3fr 2fr;gap:8px;margin-top:12px}
+    .phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
     .phase{font-size:12px;line-height:16px;font-weight:600;color:var(--ink-muted);border-top:3px solid var(--line-strong);padding-top:8px}
     .phase.p1{border-color:var(--line-strong)}
     .phase.p2{border-color:var(--accent)}
@@ -118,29 +118,27 @@
       <div class="hero">
         <span class="eyebrow">Como funciona</span>
         <h1>Um ciclo tem começo, meio e fim</h1>
-        <p>Você treina no mesmo ritmo pelo tempo que escolher, registra cada carga e vê o que evoluiu. Quando o ciclo termina, começa outro, com as cargas que você já conquistou.</p>
+        <p>Você escolhe quantas semanas cada ciclo dura (4, 6, 8 ou 12), treina no mesmo ritmo, registra cada carga e vê o que evoluiu. Quando o ciclo termina, começa outro, com as cargas que você já conquistou.</p>
       </div>
 
-      <div class="track" aria-label="Exemplo de ciclo: semana 4 de 8">
+      <div class="track" aria-label="Exemplo de ciclo de 6 semanas: semana 4">
         <div class="track-top">
           <h3 style="margin:0">Exemplo: você está na semana 4</h3>
-          <span class="small">Semana 3 do ciclo</span>
+          <span class="small">Semana 4 de 6</span>
         </div>
-        <div class="progress" aria-hidden="true"><i></i></div>
+        <div class="progress" aria-hidden="true"><i style="width:67%"></i></div>
         <div class="weeks">
           <div class="wk done"><span class="n">1</span><span class="lbl">Feita</span></div>
           <div class="wk done"><span class="n">2</span><span class="lbl">Feita</span></div>
           <div class="wk done"><span class="n">3</span><span class="lbl">Feita</span></div>
           <div class="wk now"><span class="n">4</span><span class="lbl">Agora</span></div>
           <div class="wk"><span class="n">5</span><span class="lbl">Próxima</span></div>
-          <div class="wk"><span class="n">6</span><span class="lbl">Próxima</span></div>
-          <div class="wk"><span class="n">7</span><span class="lbl">Próxima</span></div>
-          <div class="wk"><span class="n">8</span><span class="lbl">Última</span></div>
+          <div class="wk"><span class="n">6</span><span class="lbl">Última</span></div>
         </div>
         <div class="phases" aria-hidden="true">
-          <div class="phase p1">Semanas 1 a 3: adaptação</div>
-          <div class="phase p2">Semanas 4 a 6: progressão</div>
-          <div class="phase p3">Semanas 7 e 8: consolidação</div>
+          <div class="phase p1">Começo do ciclo: adaptação</div>
+          <div class="phase p2">Meio: progressão</div>
+          <div class="phase p3">Fim: consolidação</div>
         </div>
       </div>
     </main>
@@ -152,7 +150,7 @@
       </div>
       <div class="cards">
         <div class="card">
-          <span class="tag">Semanas 1 a 3</span>
+          <span class="tag">Começo do ciclo</span>
           <h3>Adaptação</h3>
           <p>Você descobre a carga certa de cada exercício e acerta a execução.</p>
           <ul>
@@ -161,7 +159,7 @@
           </ul>
         </div>
         <div class="card">
-          <span class="tag">Semanas 4 a 6</span>
+          <span class="tag">Meio do ciclo</span>
           <h3>Progressão</h3>
           <p>Quando você completa as séries no topo da faixa de repetições, a carga sobe.</p>
           <ul>
@@ -170,7 +168,7 @@
           </ul>
         </div>
         <div class="card">
-          <span class="tag">Semanas 7 e 8</span>
+          <span class="tag">Fim do ciclo</span>
           <h3>Consolidação</h3>
           <p>Você firma as cargas conquistadas e fecha o ciclo com um resumo do que evoluiu.</p>
           <ul>

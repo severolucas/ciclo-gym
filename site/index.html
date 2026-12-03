@@ -74,6 +74,8 @@
     .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
     .card .n{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:44px;color:var(--accent-ink);margin-bottom:12px}
     .card p{color:var(--ink-muted)}
+    .preco{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:36px;color:var(--ink);margin:8px 0 12px}
+    .preco small{font-size:15px;font-weight:600;color:var(--ink-muted)}
 
     details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
     summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
@@ -113,6 +115,7 @@
       </a>
       <nav class="menu" aria-label="Principal">
         <a class="esconde" href="#como-funciona">Como funciona</a>
+        <a class="esconde" href="#precos">Preços</a>
         <a class="esconde" href="#duvidas">Dúvidas</a>
         <a href="ciclo.html">O ciclo</a>
         <a class="btn btn-topo" href="cadastro/">Criar conta</a>
@@ -161,6 +164,28 @@
         <div class="n">3</div>
         <h3>Veja sua evolução</h3>
         <p>Acompanhe o que subiu ciclo após ciclo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="precos" class="wrap">
+    <h2>Preços</h2>
+    <p class="muted">Registrar seus treinos é grátis. O plano Pro libera a montagem da sua própria série e as sugestões de carga. Todo plano Pro tem 7 dias grátis.</p>
+    <div class="steps">
+      <div class="card">
+        <h3>Grátis</h3>
+        <p class="preco">R$ 0</p>
+        <p>Registre seus treinos com as séries prontas.</p>
+      </div>
+      <div class="card">
+        <h3>Pro mensal</h3>
+        <p class="preco">R$ 9,90 <small>/ mês</small></p>
+        <p>Monte sua série, receba sugestão de carga e veja o resumo do ciclo.</p>
+      </div>
+      <div class="card">
+        <h3>Pro anual</h3>
+        <p class="preco">R$ 69,90 <small>/ ano</small></p>
+        <p>Pagamento único por ano. Também há o plano trimestral, de R$ 19,90.</p>
       </div>
     </div>
   </section>

@@ -45,7 +45,8 @@ export default function Concluido() {
 
       if (s.treino_id) {
         const itens = await itensDoTreino(s.treino_id);
-        const alivio = posicaoCiclo(sa?.serie.inicio ?? null).semanaCiclo === 7; // próxima semana é a 8
+        const dur = sa?.serie.duracao_ciclo_semanas ?? 8;
+        const alivio = posicaoCiclo(sa?.serie.inicio ?? null, dur).semanaCiclo === dur - 1; // próxima semana é a última do ciclo
         setProx(await Promise.all(itens.map(async (i) => {
           const h = await historicoExercicio(i.exercicio.id);
           const sg = sugerirCarga(h, { min: i.reps_min, max: i.reps_max, series: i.series }, i.exercicio.incremento_kg, { alivio });

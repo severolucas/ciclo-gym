@@ -22,7 +22,7 @@ export default function ModoTreino() {
   const [estado, setEstado] = useState<Estado[]>([]);
   const [idx, setIdx] = useState(0);
   const [pro, setPro] = useState(false);
-  const [pos, setPos] = useState({ semana: 1, ciclo: 1, semanaCiclo: 1 });
+  const [pos, setPos] = useState({ semana: 1, ciclo: 1, semanaCiclo: 1, duracao: 8 });
   const [nomeTreino, setNomeTreino] = useState('');
   const [descansoAte, setDescansoAte] = useState<number | null>(null);
   const [agora, setAgora] = useState(Date.now());
@@ -37,9 +37,9 @@ export default function ModoTreino() {
         itensDoTreino(treinoId), ehPro(), serieAtiva(),
         supabase.from('treinos').select('letra, nome').eq('id', treinoId).single(),
       ]);
-      const p = posicaoCiclo(s?.serie.inicio ?? null);
+      const p = posicaoCiclo(s?.serie.inicio ?? null, s?.serie.duracao_ciclo_semanas ?? 8);
       setPos(p); setPro(isPro); setNomeTreino(t.data ? `Treino ${t.data.letra}` : 'Treino');
-      const est = await Promise.all(itens.map(async (item) => montar(item, item.exercicio, null, p.semanaCiclo === 8, isPro)));
+      const est = await Promise.all(itens.map(async (item) => montar(item, item.exercicio, null, p.semanaCiclo === p.duracao, isPro)));
       setEstado(est);
     })();
   }, [treinoId]);
@@ -106,7 +106,7 @@ export default function ModoTreino() {
     const base = atual.trocadoDe ?? atual.ex;
     const cargaBase = kg(atual.linhas[0]?.carga ?? '') ?? atual.sug.ultima?.carga ?? null;
     const est = pro && cargaBase && alt.fator ? arredondar(cargaBase * alt.fator, alt.ex.incremento_kg ?? 2) : null;
-    const novo = await montar(atual.item, alt.ex, base, pos.semanaCiclo === 8, pro, est);
+    const novo = await montar(atual.item, alt.ex, base, pos.semanaCiclo === pos.duracao, pro, est);
     setEstado((e) => e.map((x, k) => (k === idx ? novo : x)));
   }
 

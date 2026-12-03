@@ -30,7 +30,7 @@ export type ItemTreino = {
 };
 
 export type Treino = { id: string; letra: string; nome: string; dias_semana: number[]; ordem: number; serie_id: string };
-export type Serie = { id: string; nome: string; descricao: string | null; inicio: string | null; ciclo_8_semanas: boolean };
+export type Serie = { id: string; nome: string; descricao: string | null; inicio: string | null; duracao_ciclo_semanas: number };
 
 export type Checkin = {
   id?: string;
@@ -88,7 +88,7 @@ export async function ehPro() {
 // ---------- séries e treinos ----------
 export async function serieAtiva(): Promise<{ serie: Serie; treinos: Treino[] } | null> {
   const uid = await usuarioId();
-  const { data: s } = await supabase.from('series').select('id, nome, descricao, inicio, ciclo_8_semanas')
+  const { data: s } = await supabase.from('series').select('id, nome, descricao, inicio, duracao_ciclo_semanas')
     .eq('user_id', uid!).eq('ativa', true).is('deleted_at', null).maybeSingle();
   if (!s) return null;
   const { data: t } = await supabase.from('treinos').select('id, letra, nome, dias_semana, ordem, serie_id')
@@ -108,12 +108,15 @@ export async function seriesProntas() {
   return (data ?? []) as { id: string; nome: string; descricao: string | null }[];
 }
 
-/** Semana contínua desde o início da série e posição no ciclo de 8 semanas. */
-export function posicaoCiclo(inicio: string | null, hoje = new Date()) {
+/** Duração de ciclo escolhida pelo usuário (em semanas). */
+export const DURACOES_CICLO = [4, 6, 8, 12] as const;
+
+/** Semana contínua desde o início da série e posição no ciclo escolhido (duração em semanas). */
+export function posicaoCiclo(inicio: string | null, duracao = 8, hoje = new Date()) {
   const base = inicio ? new Date(inicio + 'T00:00:00') : hoje;
   const dias = Math.max(0, Math.floor((hoje.getTime() - base.getTime()) / 86400000));
   const semana = Math.floor(dias / 7) + 1;
-  return { semana, ciclo: Math.floor((semana - 1) / 8) + 1, semanaCiclo: ((semana - 1) % 8) + 1 };
+  return { semana, ciclo: Math.floor((semana - 1) / duracao) + 1, semanaCiclo: ((semana - 1) % duracao) + 1, duracao };
 }
 
 /** Treino de hoje pelo dia da semana; se não houver, o próximo. */
