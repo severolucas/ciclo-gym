@@ -50,13 +50,15 @@
     nav.menu{display:flex;align-items:center;gap:24px}
     nav.menu a{color:var(--ink-muted);text-decoration:none;font-size:15px}
     nav.menu a:hover{color:var(--ink)}
+    nav.menu a.btn-topo{color:var(--on-accent)}
+    nav.menu a.btn-topo:hover{color:var(--on-accent);opacity:.9}
 
     .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:10px;text-decoration:none;font:600 15px var(--font-sans);background:var(--accent);color:var(--on-accent);border:0;cursor:pointer}
     .btn-sec{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:10px;text-decoration:none;font:600 15px var(--font-sans);border:1px solid var(--line-strong);color:var(--ink)}
     .btn-topo{height:40px;padding:0 18px;font-size:14px}
 
     /* Chamada principal */
-    .hero{padding:56px 0 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .hero{padding:56px 0 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
     .tag{display:inline-block;font-size:12px;line-height:16px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:4px 12px;margin-bottom:16px}
     .hero .lead{font-size:18px;line-height:26px;color:var(--ink-muted);margin:16px 0 28px;max-width:520px}
     .acoes{display:flex;gap:12px;flex-wrap:wrap}
@@ -65,7 +67,7 @@
 
     /* Prints lado a lado */
     .prints{display:flex;flex-wrap:nowrap;gap:14px;justify-content:center;align-items:flex-start}
-    .prints img{width:100%;max-width:200px;height:auto;border-radius:22px;border:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+    .prints img{width:calc(33.33% - 9px);min-width:0;height:auto;border-radius:18px;border:1px solid var(--line);background:var(--surface);flex:0 0 auto}
 
     section{padding:48px 0;border-top:1px solid var(--line)}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -97,7 +99,6 @@
     }
     @media (max-width:560px){
       h1{font-size:40px;line-height:40px}
-      .prints img{max-width:31%}
       nav.menu{gap:12px}
       .topo .wrap{height:64px}
     }
