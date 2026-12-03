@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-nat
 import { router } from 'expo-router';
 import { supabase } from '@/lib/supabase';
 import { cor, fonte } from '@/lib/tema';
-import { Botao, Campo, CampoSenha, Chip, T, Tela } from '@/components/ui';
+import { Botao, Campo, CampoSenha, T, Tela } from '@/components/ui';
 import { Desafio } from '@/components/Desafio';
 import { Logo } from '@/components/Logo';
 
@@ -12,7 +12,6 @@ type Acao = (token: string) => void;
 export default function Entrar() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
-  const [lembrar, setLembrar] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [desafio, setDesafio] = useState<Acao | null>(null);
@@ -29,7 +28,8 @@ export default function Entrar() {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha, options: { captchaToken: token } });
     setCarregando(false);
     if (error) { setErro(traduzir(error.message)); return; }
-    localStorage.setItem('lembrar_login', lembrar ? '1' : '0');
+    // Lembrar senha: sempre ligado por padrão (a sessão fica salva no aparelho)
+    localStorage.setItem('lembrar_login', '1');
     router.replace('/');
   }
 
@@ -43,17 +43,18 @@ export default function Entrar() {
         </View>
         <Campo rotulo="E-mail" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" placeholder="voce@email.com" />
         <CampoSenha rotulo="Senha" value={senha} onChangeText={setSenha} autoComplete="current-password" placeholder="Sua senha" />
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Chip titulo={lembrar ? 'Lembrar senha: sim' : 'Lembrar senha: não'} ativo={lembrar} onPress={() => setLembrar(!lembrar)} />
+        <View style={{ alignItems: 'flex-end' }}>
           <Pressable onPress={() => router.push('/esqueci-senha')} accessibilityRole="button" hitSlop={8}>
             <T v="rotulo" style={{ color: cor.accentInk }}>Esqueci minha senha</T>
           </Pressable>
         </View>
         {erro ? <T style={{ color: cor.bad }}>{erro}</T> : null}
         <Botao titulo="Entrar" nivel="principal" grande onPress={enviar} carregando={carregando} />
-        <View style={{ alignItems: 'center', gap: 8, marginTop: 16 }}>
-          <T v="rotulo">Ainda não tem conta?</T>
-          <Botao titulo="Criar conta" grande onPress={() => router.push('/cadastro')} />
+        <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, marginTop: 8 }}>
+          <T v="corpo" style={{ color: cor.inkMuted }}>Não tem conta?</T>
+          <Pressable onPress={() => router.push('/cadastro')} accessibilityRole="button" hitSlop={8}>
+            <T v="corpo" style={{ color: cor.accentInk, fontWeight: '600' }}>Criar conta</T>
+          </Pressable>
         </View>
         <T v="rotulo" style={{ textAlign: 'center' }}>Treinar e registrar é grátis.</T>
       </Tela>
