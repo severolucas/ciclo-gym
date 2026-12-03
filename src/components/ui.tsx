@@ -1,6 +1,7 @@
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleProp, StyleSheet, Text, TextInput, TextInputProps, TextStyle, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Svg, { Circle, Line as SvgLine, Path as SvgPath } from 'react-native-svg';
 import { cor, controle, fonte, raio, texto } from '@/lib/tema';
 import type { Semaforo as TSemaforo } from '@/lib/dados';
 import { Icone } from './Icone';
@@ -118,6 +119,33 @@ export function Campo({ rotulo, style, ...p }: TextInputProps & { rotulo: string
     <View style={[{ gap: 4, flex: 1, minWidth: 0 }, style as any]}>
       <T v="rotulo">{rotulo}</T>
       <TextInput placeholderTextColor={cor.inkMuted} style={s.campo} {...p} />
+    </View>
+  );
+}
+
+export function CampoSenha({ rotulo, value, onChangeText, placeholder, autoComplete }: {
+  rotulo: string; value: string; onChangeText: (v: string) => void; placeholder?: string; autoComplete?: 'new-password' | 'current-password';
+}) {
+  const [oculta, setOculta] = useState(true);
+  return (
+    <View style={{ gap: 4 }}>
+      <T v="rotulo">{rotulo}</T>
+      <View style={{ justifyContent: 'center' }}>
+        <TextInput
+          value={value} onChangeText={onChangeText} secureTextEntry={oculta} autoComplete={autoComplete}
+          placeholder={placeholder} placeholderTextColor={cor.inkMuted} autoCapitalize="none" style={[s.campo, { paddingRight: 52 }]}
+        />
+        <Pressable
+          onPress={() => setOculta(!oculta)} accessibilityRole="button" accessibilityLabel={oculta ? 'Mostrar senha' : 'Esconder senha'} hitSlop={8}
+          style={{ position: 'absolute', right: 8, height: 44, width: 40, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={cor.inkMuted} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <SvgPath d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+            <Circle cx={12} cy={12} r={3} />
+            {oculta ? null : <SvgLine x1={3} y1={3} x2={21} y2={21} />}
+          </Svg>
+        </Pressable>
+      </View>
     </View>
   );
 }

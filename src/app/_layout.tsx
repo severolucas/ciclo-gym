@@ -12,6 +12,13 @@ export default function Raiz() {
   const [fontes] = useFonts({ Barlow_400Regular, Barlow_500Medium, Barlow_600SemiBold, BarlowCondensed_600SemiBold, BarlowCondensed_700Bold });
 
   useEffect(() => {
+    // "Lembrar senha" desligado: a sessão não sobrevive ao fechar o app
+    if (localStorage.getItem('lembrar_login') === '0') {
+      supabase.auth.getSession().then(({ data }) => { if (data.session) supabase.auth.signOut(); });
+    }
+  }, []);
+
+  useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((evento) => {
       if (evento === 'SIGNED_OUT') router.replace('/');
     });
