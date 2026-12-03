@@ -63,6 +63,8 @@ export async function usuarioId() {
 export async function estadoEntrada() {
   const uid = await usuarioId();
   if (!uid) return 'sem_login' as const;
+  const { data: pf } = await supabase.from('perfis').select('nome').eq('id', uid).maybeSingle();
+  if (!pf?.nome?.trim()) return 'perfil' as const;
   const { data: cons } = await supabase.from('consentimentos').select('id').eq('tipo', 'dados_saude').eq('aceito', true).limit(1);
   if (!cons?.length) return 'consentimento' as const;
   const { data: serie } = await supabase.from('series').select('id').eq('user_id', uid).eq('ativa', true).is('deleted_at', null).limit(1);
@@ -215,4 +217,18 @@ export async function sessoesDaSemana() {
   seg.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   const { data } = await supabase.from('sessoes').select('id, data').gte('data', hojeISO(seg)).not('terminou_em', 'is', null).is('deleted_at', null);
   return data ?? [];
+}
+
+// Primeira abertura: nome obrigatório; telefone, WhatsApp e outro e-mail são opcionais.
+export async function salvarPerfilInicial(dados: { nome: string; telefone?: string; whatsapp?: string; email_alternativo?: string }) {
+  const uid = await usuarioId();
+  if (!uid) throw new Error('Sem login');
+  const { error } = await supabase.from('perfis').upsert({
+    id: uid,
+    nome: dados.nome.trim(),
+    telefone: dados.telefone?.trim() || null,
+    whatsapp: dados.whatsapp?.trim() || null,
+    email_alternativo: dados.email_alternativo?.trim() || null,
+  }, { onConflict: 'id' });
+  if (error) throw error;
 }

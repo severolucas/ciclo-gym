@@ -9,6 +9,7 @@ export default function Inicio() {
   useEffect(() => { estadoEntrada().then(setEstado).catch(() => setEstado('sem_login')); }, []);
   if (!estado) return <Carregando />;
   if (estado === 'sem_login') return <Redirect href="/entrar" />;
+  if (estado === 'perfil') return <Redirect href="/primeiro-perfil" />;
   if (estado === 'consentimento') return <Redirect href="/consentimento" />;
   if (estado === 'perguntas') return <Redirect href="/perguntas" />;
   return <Redirect href="/hoje" />;
