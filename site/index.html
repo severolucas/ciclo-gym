@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ciclo Gym — seu treino em ciclos</title>
   <meta name="description" content="Ciclo Gym organiza seu treino de academia em ciclos, com registro de cargas e acompanhamento da sua evolução.">
-  <meta name="theme-color" content="#111418">
   <meta property="og:title" content="Ciclo Gym">
   <meta property="og:description" content="Seu treino de academia em ciclos, com evolução de cargas.">
   <meta property="og:image" content="logo.png">
+  <meta name="theme-color" content="#111418">
   <link rel="icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,6 @@
     :root{
       --bg:#111418; --surface:#181C22; --surface-2:#20252D; --line:#2C323C; --line-strong:#5F6978;
       --ink:#ECEFF3; --ink-muted:#98A1AE; --accent:#6E8BFF; --accent-ink:#9DB0FF; --accent-soft:#232C52; --on-accent:#0B1020;
-      --bad:#EF5A5F;
       --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
       --font-sans:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     }
@@ -28,152 +27,185 @@
       }
     }
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:22px}
     h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0;letter-spacing:0}
-    h1{font-size:clamp(40px,7vw,56px);line-height:1}
-    h2{font-size:32px;line-height:34px;margin-bottom:16px}
+    h1{font-size:clamp(40px,6vw,56px);line-height:1}
+    h2{font-size:32px;line-height:36px;margin-bottom:16px}
     h3{font-size:22px;line-height:26px;font-weight:600;margin-bottom:8px}
     p{margin:0}
     a{color:var(--accent-ink)}
-    a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .wrap{max-width:960px;margin:0 auto;padding:0 16px}
-    .small{font-size:13px;line-height:18px;color:var(--ink-muted)}
+    a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
     .muted{color:var(--ink-muted)}
 
-    header{padding:24px 0;display:flex;align-items:center;justify-content:space-between}
+    /* Menu do topo */
+    .topo{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+    .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
     .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-    .logo img{width:40px;height:40px;border-radius:10px}
+    .logo img{width:36px;height:36px;border-radius:9px}
     .wordmark{font-family:var(--font-display);font-size:22px;line-height:24px}
     .wordmark b{font-weight:700}
     .wordmark span{font-weight:500;opacity:.6}
-    .tag{font-size:12px;line-height:16px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:4px 12px}
+    nav.menu{display:flex;align-items:center;gap:24px}
+    nav.menu a{color:var(--ink-muted);text-decoration:none;font-size:15px}
+    nav.menu a:hover{color:var(--ink)}
 
-    .hero{padding:40px 0 32px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-    .hero .tag{display:inline-block;margin-bottom:16px}
-    .hero .lead{font-size:18px;line-height:26px;color:var(--ink-muted);margin:16px 0 24px;max-width:520px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:10px;text-decoration:none;font:600 15px var(--font-sans);background:var(--accent);color:var(--on-accent);border:0;cursor:pointer}
+    .btn-sec{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:10px;text-decoration:none;font:600 15px var(--font-sans);border:1px solid var(--line-strong);color:var(--ink)}
+    .btn-topo{height:40px;padding:0 18px;font-size:14px}
 
-
-    form{display:grid;gap:8px;max-width:520px}
-    .row{display:flex;gap:8px;flex-wrap:wrap}
-    .field{height:48px;flex:1;min-width:220px;padding:0 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);font:400 16px var(--font-sans)}
-    .field::placeholder{color:var(--ink-muted)}
-    .btn{height:48px;padding:0 24px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:600 15px/20px var(--font-sans);cursor:pointer}
-    .btn:disabled{opacity:.6;cursor:default}
-    #lista-msg{min-height:18px}
-
-    /* Imagem do app: substitua o bloco abaixo pelo print real quando estiver pronto */
-    .acoes{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 16px}
-    .acoes a{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:10px;text-decoration:none;font:600 15px var(--font-sans)}
-    .acoes .btn{background:var(--accent);color:var(--on-accent)}
-    .acoes .btn-sec{border:1px solid var(--line-strong);color:var(--ink)}
-    .confianca{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--ink-muted);font-size:14px}
+    /* Chamada principal */
+    .hero{padding:56px 0 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .tag{display:inline-block;font-size:12px;line-height:16px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:4px 12px;margin-bottom:16px}
+    .hero .lead{font-size:18px;line-height:26px;color:var(--ink-muted);margin:16px 0 28px;max-width:520px}
+    .acoes{display:flex;gap:12px;flex-wrap:wrap}
+    .confianca{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--ink-muted);font-size:14px}
     .confianca li::before{content:"✓ ";color:var(--accent-ink)}
-    .prints{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
-    .prints img{width:100%;max-width:260px;height:auto;border-radius:24px;border:1px solid var(--line);background:var(--surface)}
-    .shot{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;aspect-ratio:9/16;max-width:320px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;color:var(--ink-muted);text-align:center}
 
-    section{padding:40px 0;border-top:1px solid var(--line)}
+    /* Prints lado a lado */
+    .prints{display:flex;flex-wrap:nowrap;gap:14px;justify-content:center;align-items:flex-start}
+    .prints img{width:100%;max-width:200px;height:auto;border-radius:22px;border:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+
+    section{padding:48px 0;border-top:1px solid var(--line)}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
-    .step .n{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:44px;color:var(--accent-ink);margin-bottom:12px}
-    .step p{color:var(--ink-muted)}
-    .more{margin-top:20px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+    .card .n{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:44px;color:var(--accent-ink);margin-bottom:12px}
+    .card p{color:var(--ink-muted)}
 
-    .notice{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
-    .notice p{color:var(--ink-muted);margin-top:8px}
+    details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+    summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";float:right;color:var(--accent-ink);font-size:20px;line-height:20px}
+    details[open] summary::after{content:"–"}
+    details p{color:var(--ink-muted);margin-top:10px}
+
+    .final{text-align:center;padding:56px 0;border-top:1px solid var(--line)}
+    .final p{color:var(--ink-muted);margin:12px auto 24px;max-width:520px;font-size:17px;line-height:24px}
+    .final .acoes{justify-content:center}
 
     footer{padding:32px 0;border-top:1px solid var(--line);color:var(--ink-muted);font-size:14px;line-height:20px}
-    footer nav a{margin-right:16px}
+    footer nav a{margin-right:16px;color:var(--ink-muted)}
     footer p+p{margin-top:12px}
+    .aviso{font-size:13px;line-height:18px;color:var(--ink-muted);margin-top:12px}
 
-    @media (max-width:760px){
-      h1{font-size:40px;line-height:40px}
-      .hero{grid-template-columns:1fr;padding-top:24px}
-      .acoes{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 16px}
-    .acoes a{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:10px;text-decoration:none;font:600 15px var(--font-sans)}
-    .acoes .btn{background:var(--accent);color:var(--on-accent)}
-    .acoes .btn-sec{border:1px solid var(--line-strong);color:var(--ink)}
-    .confianca{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--ink-muted);font-size:14px}
-    .confianca li::before{content:"✓ ";color:var(--accent-ink)}
-    .prints{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
-    .prints img{width:100%;max-width:260px;height:auto;border-radius:24px;border:1px solid var(--line);background:var(--surface)}
-    .shot{order:-1;max-width:240px}
+    @media (max-width:860px){
+      .hero{grid-template-columns:1fr;padding-top:32px;gap:32px}
+      .prints{order:-1}
       .steps{grid-template-columns:1fr}
+      nav.menu a.esconde{display:none}
+    }
+    @media (max-width:560px){
+      h1{font-size:40px;line-height:40px}
+      .prints img{max-width:31%}
+      nav.menu{gap:12px}
+      .topo .wrap{height:64px}
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <header class="topo">
+    <div class="wrap">
       <a class="logo" href="index.html" aria-label="Ciclo Gym, início">
         <img src="logo.png" alt="">
         <span class="wordmark"><b>Ciclo</b> <span>Gym</span></span>
       </a>
-      <span class="tag">Fase de testes</span>
-    </header>
-
-    <main>
-      <div class="hero">
-        <div>
-          <h1>Ciclo Gym: seu treino em ciclos</h1>
-          <p class="lead">Organize seu treino, registre cada carga e acompanhe sua evolução ciclo após ciclo.</p>
-          <div class="acoes">
-            <a class="btn" href="cadastro/">Criar minha conta</a>
-            <a class="btn-sec" href="ciclo.html">Ver como funciona</a>
-          </div>
-          <ul class="confianca">
-            <li>Treinar e registrar é grátis</li>
-            <li>Sem cartão para criar a conta</li>
-            <li>Não é app médico</li>
-          </ul>
-
-        </div>
-
-        <div class="prints">
-          <img src="img/app-entrar.png" width="390" height="844" alt="Tela de entrar do Ciclo Gym, com e-mail, senha e botão Criar conta" loading="lazy">
-          <img src="img/app-cadastro.png" width="390" height="844" alt="Tela de criar conta do Ciclo Gym, com e-mail e senha" loading="lazy">
-        </div>
-      </div>
-    </main>
-
-    <section>
-      <h2>Como funciona</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="n">1</div>
-          <h3>Escolha sua série</h3>
-          <p>Use uma série pronta ou monte a sua do zero.</p>
-        </div>
-        <div class="step">
-          <div class="n">2</div>
-          <h3>Registre cada série</h3>
-          <p>Carga e repetições, em poucos toques, durante o treino.</p>
-        </div>
-        <div class="step">
-          <div class="n">3</div>
-          <h3>Veja sua evolução</h3>
-          <p>Acompanhe o que subiu ciclo após ciclo.</p>
-        </div>
-      </div>
-      <p class="more"><a href="ciclo.html">Entenda como funciona um ciclo →</a></p>
-    </section>
-
-    <section>
-      <div class="notice">
-        <h3>Não é app médico</h3>
-        <p>O Ciclo Gym ajuda a organizar seu treino e registrar seus dados. Ele não diagnostica, não prescreve e não promete resultados.</p>
-      </div>
-    </section>
-
-    <footer>
-      <nav>
-        <a href="politica-de-privacidade.html">Política de privacidade</a>
-        <a href="termos-de-uso.html">Termos de uso</a>
-        <a href="mailto:contato@ciclogym.com.br">contato@ciclogym.com.br</a>
+      <nav class="menu" aria-label="Principal">
+        <a class="esconde" href="#como-funciona">Como funciona</a>
+        <a class="esconde" href="#duvidas">Dúvidas</a>
+        <a href="ciclo.html">O ciclo</a>
+        <a class="btn btn-topo" href="cadastro/">Criar conta</a>
       </nav>
-      <p>© 2026 Ciclo Gym. Todos os direitos reservados.</p>
-    </footer>
-  </div>
+    </div>
+  </header>
 
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <span class="tag">Fase de testes</span>
+        <h1>Seu treino de academia em ciclos</h1>
+        <p class="lead">Organize seu treino, registre cada carga e acompanhe sua evolução ciclo após ciclo. Você escolhe o tamanho de cada ciclo.</p>
+        <div class="acoes">
+          <a class="btn" href="cadastro/">Criar minha conta</a>
+          <a class="btn-sec" href="ciclo.html">Ver como funciona</a>
+        </div>
+        <ul class="confianca">
+          <li>Treinar e registrar é grátis</li>
+          <li>Sem cartão para criar a conta</li>
+          <li>Não é app médico</li>
+        </ul>
+      </div>
+      <div class="prints">
+        <img src="img/app-entrar.png" width="390" height="844" alt="Tela de entrar do Ciclo Gym, com e-mail, senha e botão Criar conta" loading="lazy">
+        <img src="img/app-cadastro.png" width="390" height="844" alt="Tela de criar conta do Ciclo Gym, com e-mail e senha" loading="lazy">
+        <img src="img/app-primeiro-perfil.png" width="390" height="844" alt="Primeira abertura do Ciclo Gym, pedindo o nome" loading="lazy">
+      </div>
+    </div>
+  </main>
+
+  <section id="como-funciona" class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="card">
+        <div class="n">1</div>
+        <h3>Escolha sua série</h3>
+        <p>Use uma série pronta ou monte a sua do zero.</p>
+      </div>
+      <div class="card">
+        <div class="n">2</div>
+        <h3>Registre cada série</h3>
+        <p>Carga e repetições, em poucos toques, durante o treino.</p>
+      </div>
+      <div class="card">
+        <div class="n">3</div>
+        <h3>Veja sua evolução</h3>
+        <p>Acompanhe o que subiu ciclo após ciclo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" class="wrap">
+    <h2>Dúvidas</h2>
+    <details>
+      <summary>Treinar e registrar é grátis?</summary>
+      <p>Sim. Criar a conta e registrar seus treinos não custa nada.</p>
+    </details>
+    <details>
+      <summary>Preciso de cartão para criar a conta?</summary>
+      <p>Não. Para criar a conta você só precisa de um e-mail e de uma senha.</p>
+    </details>
+    <details>
+      <summary>Preciso confirmar o e-mail?</summary>
+      <p>Sim. Enviamos um link de confirmação. Depois de confirmar, é só abrir o app e entrar.</p>
+    </details>
+    <details>
+      <summary>Meus dados ficam seguros?</summary>
+      <p>Você pode exportar seus dados e excluir sua conta no app, no menu Perfil. Veja como tratamos seus dados na <a href="politica-de-privacidade.html">política de privacidade</a>.</p>
+    </details>
+    <details>
+      <summary>É um app médico?</summary>
+      <p>Não. O Ciclo Gym organiza seu treino e registra seus dados. Ele não diagnostica, não prescreve e não promete resultados.</p>
+    </details>
+  </section>
+
+  <section class="final wrap">
+    <h2>Crie sua conta e comece seu primeiro ciclo</h2>
+    <p>Leva menos de um minuto. Depois você monta sua série e começa a registrar.</p>
+    <div class="acoes">
+      <a class="btn" href="cadastro/">Criar minha conta</a>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <nav>
+      <a href="ciclo.html">O ciclo</a>
+      <a href="politica-de-privacidade.html">Política de privacidade</a>
+      <a href="termos-de-uso.html">Termos de uso</a>
+      <a href="exclusao-de-conta.html">Exclusão de conta</a>
+      <a href="mailto:contato@ciclogym.com.br">contato@ciclogym.com.br</a>
+    </nav>
+    <p>© 2026 Ciclo Gym. Todos os direitos reservados.</p>
+    <p class="aviso">Ciclo Gym não é um app médico e não substitui orientação de profissional de saúde.</p>
+  </footer>
 </body>
 </html>
