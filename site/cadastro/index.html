@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta — Ciclo Gym</title>
+  <meta name="description" content="Crie sua conta no Ciclo Gym com e-mail e senha.">
+  <meta name="theme-color" content="#111418">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+  <style>
+    :root{
+      --bg:#111418; --surface:#181C22; --line:#2C323C; --line-strong:#5F6978;
+      --ink:#ECEFF3; --ink-muted:#98A1AE; --accent:#6E8BFF; --accent-ink:#9DB0FF; --on-accent:#0B1020; --erro:#FF7A7A;
+      --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+      --font-sans:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;padding:24px}
+    main{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:20px}
+    .logo img{width:40px;height:40px;border-radius:10px}
+    .wordmark{font-family:var(--font-display);font-size:22px;line-height:24px}
+    .wordmark b{font-weight:700}
+    .wordmark span{font-weight:500;opacity:.6}
+    h1{font-family:var(--font-display);font-size:30px;line-height:32px;margin:0 0 8px;font-weight:700}
+    p.intro{color:var(--ink-muted);font-size:15px;line-height:22px;margin:0 0 20px}
+    label{display:block;font-size:14px;margin:14px 0 6px}
+    .campo{position:relative}
+    input{width:100%;height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:400 16px var(--font-sans)}
+    input.com-olho{padding-right:48px}
+    input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .olho{position:absolute;right:4px;top:4px;height:40px;width:40px;border:0;border-radius:8px;background:transparent;color:var(--ink-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+    .olho:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .olho svg{width:20px;height:20px}
+    .ajuda{font-size:13px;line-height:18px;color:var(--ink-muted);margin-top:6px}
+    .turnstile{margin:20px 0 4px;min-height:65px}
+    button.enviar{width:100%;height:48px;margin-top:12px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:600 16px var(--font-sans);cursor:pointer}
+    button.enviar:disabled{opacity:.6;cursor:default}
+    .msg{margin-top:14px;font-size:14px;line-height:20px;min-height:20px}
+    .erro{color:var(--erro)}
+    .ok{color:var(--accent-ink)}
+    .rodape{margin-top:20px;font-size:13px;line-height:18px;color:var(--ink-muted);text-align:center}
+    .rodape a{color:var(--accent-ink)}
+    [hidden]{display:none !important}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="logo" href="../index.html" aria-label="Ciclo Gym, início">
+      <img src="../logo.png" alt="">
+      <span class="wordmark"><b>Ciclo</b> <span>Gym</span></span>
+    </a>
+
+    <div id="cadastro">
+      <h1>Criar conta</h1>
+      <p class="intro">Use seu e-mail e crie uma senha. Depois é só confirmar o e-mail e abrir o app.</p>
+
+      <form id="form" novalidate>
+        <label for="email">E-mail</label>
+        <input id="email" type="email" name="email" autocomplete="email" required>
+
+        <label for="senha">Senha</label>
+        <div class="campo">
+          <input id="senha" class="com-olho" type="password" name="senha" autocomplete="new-password" minlength="8" required aria-describedby="ajuda-senha">
+          <button type="button" class="olho" data-alvo="senha" aria-label="Mostrar senha" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <p class="ajuda" id="ajuda-senha">Mínimo de 8 caracteres.</p>
+
+        <label for="confirma">Confirme a senha</label>
+        <div class="campo">
+          <input id="confirma" class="com-olho" type="password" name="confirma" autocomplete="new-password" minlength="8" required>
+          <button type="button" class="olho" data-alvo="confirma" aria-label="Mostrar senha" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <div class="turnstile cf-turnstile" data-sitekey="0x4AAAAAAGeb47jL02CE5tWY" data-callback="turnstileOk" data-expired-callback="turnstileExpirou" data-error-callback="turnstileExpirou" data-theme="dark"></div>
+
+        <button id="botao" class="enviar" type="submit" disabled>Criar conta</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+
+    <p class="rodape">Já tem conta? Entre pelo app. Ao criar a conta você concorda com os <a href="../termos-de-uso.html">termos de uso</a> e a <a href="../politica-de-privacidade.html">política de privacidade</a>.</p>
+  </main>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Chaves públicas: podem ficar no código. Os dados são protegidos pelo RLS.
+    const SUPABASE_URL = 'https://qamwwzertflrvuhpusjm.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_x4W3fztcL0McML98m66FxQ_RIOgLxLA';
+    const URL_CONFIRMACAO = 'https://ciclogym.com.br/confirmado/';
+
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+
+    const form = document.getElementById('form');
+    const msg = document.getElementById('msg');
+    const botao = document.getElementById('botao');
+    let tokenCaptcha = null;
+
+    function mostrar(texto, tipo) {
+      msg.textContent = texto;
+      msg.className = 'msg ' + (tipo || '');
+    }
+
+    function atualizarBotao() {
+      botao.disabled = !tokenCaptcha;
+    }
+
+    window.turnstileOk = function (token) {
+      tokenCaptcha = token;
+      atualizarBotao();
+    };
+    window.turnstileExpirou = function () {
+      tokenCaptcha = null;
+      atualizarBotao();
+    };
+
+    // Olho: mostra ou esconde a senha
+    document.querySelectorAll('.olho').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const campo = document.getElementById(b.dataset.alvo);
+        const mostra = campo.type === 'password';
+        campo.type = mostra ? 'text' : 'password';
+        b.setAttribute('aria-label', mostra ? 'Esconder senha' : 'Mostrar senha');
+        b.setAttribute('aria-pressed', mostra ? 'true' : 'false');
+      });
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      mostrar('');
+
+      const email = form.email.value.trim().toLowerCase();
+      const senha = form.senha.value;
+      const confirma = form.confirma.value;
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        mostrar('Digite um e-mail válido.', 'erro');
+        return;
+      }
+      if (senha.length < 8) {
+        mostrar('A senha precisa ter pelo menos 8 caracteres.', 'erro');
+        return;
+      }
+      if (senha !== confirma) {
+        mostrar('As senhas não são iguais.', 'erro');
+        return;
+      }
+      if (!tokenCaptcha) {
+        mostrar('Confirme que você não é um robô.', 'erro');
+        return;
+      }
+
+      botao.disabled = true;
+      botao.textContent = 'Criando conta...';
+
+      const { data, error } = await sb.auth.signUp({
+        email: email,
+        password: senha,
+        options: {
+          emailRedirectTo: URL_CONFIRMACAO,
+          captchaToken: tokenCaptcha
+        }
+      });
+
+      if (error) {
+        const texto = (error.message || '').toLowerCase();
+        if (texto.indexOf('already') !== -1 || texto.indexOf('registered') !== -1) {
+          mostrar('Já existe uma conta com este e-mail. Entre pelo app.', 'erro');
+        } else if (texto.indexOf('password') !== -1) {
+          mostrar('Senha fraca. Use pelo menos 8 caracteres, com letras e números.', 'erro');
+        } else {
+          mostrar('Não deu para criar a conta agora. Tente de novo em instantes.', 'erro');
+        }
+        // O token do Turnstile só vale uma vez: pede um novo
+        if (window.turnstile) turnstile.reset();
+        tokenCaptcha = null;
+        botao.textContent = 'Criar conta';
+        atualizarBotao();
+        return;
+      }
+
+      // Conta criada: esconde o formulário e avisa para conferir o e-mail
+      document.getElementById('cadastro').innerHTML =
+        '<h1>Confira seu e-mail</h1>' +
+        '<p class="intro">Enviamos um link de confirmação para <strong></strong>. Clique nele para ativar sua conta e depois abra o app para entrar.</p>' +
+        '<p class="msg ok">Não chegou? Veja a pasta de spam ou promoções.</p>';
+      document.querySelector('#cadastro strong').textContent = email;
+    });
+  </script>
+</body>
+</html>

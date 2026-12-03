@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ciclo Gym — você está entre os primeiros 50</title>
+  <title>Ciclo Gym — treino em ciclos de 8 semanas</title>
   <meta name="description" content="Ciclo Gym organiza seu treino de academia em ciclos de 8 semanas, com registro de cargas e acompanhamento da sua evolução.">
   <meta name="theme-color" content="#111418">
   <meta property="og:title" content="Ciclo Gym">
@@ -102,23 +102,10 @@
     <main>
       <div class="hero">
         <div>
-          <span class="tag">50 vagas</span>
-          <h1>Você está entre os primeiros 50 do Ciclo Gym</h1>
-          <p class="lead">Estou criando um app para organizar seu treino de academia em ciclos de 8 semanas, com registro de cada carga e acompanhamento da sua evolução. Você foi convidado para testar antes de todo mundo.</p>
+          <h1>Seu treino de academia em ciclos de 8 semanas</h1>
+          <p class="lead">Organize seu treino, registre cada carga e acompanhe sua evolução ciclo após ciclo.</p>
 
-          <div class="perk">
-            <strong>3 meses do plano Pro</strong>
-            <p>Os 50 primeiros cadastrados ganham esse benefício no lançamento.</p>
-          </div>
-
-          <form name="lista-espera" novalidate>
-            <div class="row">
-              <input class="field" type="email" name="email" placeholder="Seu melhor e-mail" required aria-label="Seu melhor e-mail">
-              <button class="btn" type="submit">Quero entrar nos 50</button>
-            </div>
-            <p class="small" id="lista-msg" role="status"></p>
-            <p class="small">Usamos seu e-mail só para avisar sobre o lançamento.</p>
-          </form>
+          <p><a class="btn" href="cadastro/" style="display:inline-block;text-decoration:none;line-height:48px">Criar minha conta</a></p>
         </div>
 
         <div class="shot" role="img" aria-label="Espaço reservado para o print do app">
@@ -160,38 +147,11 @@
       <nav>
         <a href="politica-de-privacidade.html">Política de privacidade</a>
         <a href="termos-de-uso.html">Termos de uso</a>
-        <a href="mailto:contato@tirebox.com.br">contato@tirebox.com.br</a>
+        <a href="mailto:contato@ciclogym.com.br">contato@ciclogym.com.br</a>
       </nav>
       <p>© 2026 Ciclo Gym. Todos os direitos reservados.</p>
     </footer>
   </div>
 
-  <script>
-    (function(){
-      var form=document.querySelector('form[name="lista-espera"]');
-      var msg=document.getElementById('lista-msg');
-      if(!form||!msg) return;
-      var API='https://qamwwzertflrvuhpusjm.supabase.co/rest/v1/lista_espera';
-      var KEY='sb_publishable_x4W3fztcL0McML98m66FxQ_RIOgLxLA';
-      var params=new URLSearchParams(window.location.search);
-      var origem=(params.get('origem')||'site').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||'site';
-      form.addEventListener('submit',function(e){
-        e.preventDefault();
-        var email=form.email.value.trim().toLowerCase();
-        var btn=form.querySelector('button');
-        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.textContent='Digite um e-mail válido.';return;}
-        btn.disabled=true;
-        msg.textContent='Enviando...';
-        fetch(API,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({email:email,origem:origem})})
-          .then(function(r){
-            if(r.status===201){msg.textContent='Pronto! Você está na lista. Avisamos quando for a sua vez.';form.reset();}
-            else if(r.status===409){msg.textContent='Este e-mail já está na lista.';}
-            else{msg.textContent='Não deu para enviar agora. Tente de novo em instantes.';}
-          })
-          .catch(function(){msg.textContent='Sem conexão. Tente de novo.';})
-          .then(function(){btn.disabled=false;});
-      });
-    })();
-  </script>
 </body>
 </html>
