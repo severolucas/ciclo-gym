@@ -226,12 +226,13 @@ export async function sessoesDaSemana() {
 export async function salvarPerfilInicial(dados: { nome: string; telefone?: string; whatsapp?: string; email_alternativo?: string }) {
   const uid = await usuarioId();
   if (!uid) throw new Error('Sem login');
-  const { error } = await supabase.from('perfis').upsert({
-    id: uid,
+  // update (e não upsert): a linha do perfil já é criada no cadastro, e o upsert exigiria
+  // política de INSERT na tabela perfis, que não existe.
+  const { error } = await supabase.from('perfis').update({
     nome: dados.nome.trim(),
     telefone: dados.telefone?.trim() || null,
     whatsapp: dados.whatsapp?.trim() || null,
     email_alternativo: dados.email_alternativo?.trim() || null,
-  }, { onConflict: 'id' });
+  }).eq('id', uid);
   if (error) throw error;
 }
