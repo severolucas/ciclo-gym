@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { cor, fonte } from '@/lib/tema';
 import { Icone } from '@/components/Icone';
 
@@ -11,6 +12,8 @@ const abas = [
 ];
 
 export default function Abas() {
+  // Reserva a área dos botões do Android/iPhone para a barra não ficar por baixo deles.
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
@@ -18,7 +21,7 @@ export default function Abas() {
         tabBarActiveTintColor: cor.accentInk,
         tabBarInactiveTintColor: cor.inkMuted,
         tabBarActiveBackgroundColor: cor.accentSoft,
-        tabBarStyle: { backgroundColor: cor.bg, borderTopColor: cor.line, height: 84, paddingTop: 6, paddingHorizontal: 8 },
+        tabBarStyle: { backgroundColor: cor.bg, borderTopColor: cor.line, height: 64 + insets.bottom, paddingTop: 6, paddingBottom: insets.bottom, paddingHorizontal: 8 },
         tabBarItemStyle: { borderRadius: 10, marginHorizontal: 2, height: 52 },
         tabBarLabelStyle: { fontFamily: fonte.sansSemi, fontSize: 12 },
         sceneStyle: { backgroundColor: cor.bg },
