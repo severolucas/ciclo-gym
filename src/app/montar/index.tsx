@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { ehPro } from '@/lib/dados';
+import { DURACOES_CICLO, ehPro } from '@/lib/dados';
 import { DIAS_CURTOS } from '@/lib/medicamentos';
 import { erroDoRascunho, getRascunho, MAX_TREINOS, novoTreino, salvarSerie, setRascunho, type ItemRascunho, type Rascunho } from '@/lib/montagem';
 import { cor } from '@/lib/tema';
@@ -88,6 +88,13 @@ export default function MontarSerie() {
       <Cabecalho titulo="Montar série" voltar={() => router.back()} />
 
       <Campo rotulo="Nome da série" value={r.nome} onChangeText={(nome) => atualizar({ ...r, nome })} placeholder="Ex.: Minha série de força" maxLength={40} />
+
+      <View style={{ gap: 6 }}>
+        <T v="rotulo">Duração de cada ciclo (semanas)</T>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+          {DURACOES_CICLO.map((n) => <Chip key={n} titulo={`${n} semanas`} ativo={(r.duracao ?? 8) === n} onPress={() => atualizar({ ...r, duracao: n })} />)}
+        </View>
+      </View>
 
       {r.treinos.map((t, i) => (
         <Cartao key={i} style={{ gap: 12 }}>

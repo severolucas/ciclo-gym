@@ -73,7 +73,7 @@ export default function Perguntas() {
       <View style={{ gap: 8 }}>
         <T v="subtitulo">Quantas semanas você costuma manter o mesmo treino?</T>
         <Segmento opcoes={[{ v: 4, t: '4' }, { v: 6, t: '6' }, { v: 8, t: '8' }, { v: 12, t: '12' }, { v: 0, t: 'Não sei' }]} valor={semanas} onChange={setSemanas} />
-        <T v="pequeno">Só para entender sua rotina. Por enquanto, todo ciclo tem 8 semanas.</T>
+        <T v="pequeno">Só para entender sua rotina. Você escolhe o tamanho de cada ciclo.</T>
       </View>
       <View style={{ gap: 8 }}>
         <T v="subtitulo">Série para começar</T>

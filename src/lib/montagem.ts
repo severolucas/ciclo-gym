@@ -3,7 +3,7 @@ import { hojeISO, usuarioId, type Exercicio } from './dados';
 
 export type ItemRascunho = { exercicio: Exercicio; series: number; repsMin: number; repsMax: number; descanso: number };
 export type TreinoRascunho = { nome: string; dias: number[]; itens: ItemRascunho[] };
-export type Rascunho = { nome: string; treinos: TreinoRascunho[] };
+export type Rascunho = { nome: string; treinos: TreinoRascunho[]; duracao?: number };
 
 export const MAX_TREINOS = 6;
 export const MAX_ITENS = 15;
@@ -55,7 +55,7 @@ export async function salvarSerie(r: Rascunho, ativar: boolean) {
 
   const { data: serie, error: e1 } = await supabase.from('series').insert({
     user_id: uid, criada_por: uid, nome: r.nome.trim(), descricao: null, pronta: false,
-    ativa: false, ciclo_8_semanas: true, inicio: null,
+    ativa: false, ciclo_8_semanas: (r.duracao ?? 8) === 8, duracao_ciclo_semanas: r.duracao ?? 8, inicio: null,
   }).select('id').single();
   if (e1 || !serie) throw e1 ?? new Error('serie');
 

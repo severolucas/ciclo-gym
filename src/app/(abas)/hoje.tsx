@@ -11,7 +11,7 @@ const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sáb
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
 export default function Hoje() {
-  const [ciclo, setCiclo] = useState({ semana: 1, ciclo: 1, semanaCiclo: 1 });
+  const [ciclo, setCiclo] = useState({ semana: 1, ciclo: 1, semanaCiclo: 1, duracao: 8 });
   const [checkin, setCheckin] = useState<Checkin | null>(null);
   const [treino, setTreino] = useState<{ treino: Treino; hoje: boolean; emDias?: number } | null>(null);
   const [itens, setItens] = useState<ItemTreino[]>([]);
@@ -41,7 +41,7 @@ export default function Hoje() {
     (async () => {
       const [s, c, a, p, sem, isPro] = await Promise.all([serieAtiva(), checkinDe(hojeISO()), aguaDe(hojeISO()), perfil(), semaforoUltimos7(), ehPro()]);
       if (s) {
-        setCiclo(posicaoCiclo(s.serie.inicio));
+        setCiclo(posicaoCiclo(s.serie.inicio, s.serie.duracao_ciclo_semanas));
         const td = treinoDoDia(s.treinos);
         setTreino(td);
         if (td) setItens(await itensDoTreino(td.treino.id));
@@ -54,7 +54,7 @@ export default function Hoje() {
   }, []));
 
   const d = new Date();
-  const alivio = ciclo.semanaCiclo === 8;
+  const alivio = ciclo.semanaCiclo === ciclo.duracao;
 
   async function copo(ml: number) {
     setAgua((x) => x + ml);
@@ -70,13 +70,13 @@ export default function Hoje() {
         </View>
         <View style={{ alignItems: 'flex-end' }}>
           <T v="rotulo">Ciclo {ciclo.ciclo} · semana</T>
-          <Text style={texto.numero}><Text style={{ color: cor.accentInk }}>{ciclo.semanaCiclo}</Text> de 8</Text>
+          <Text style={texto.numero}><Text style={{ color: cor.accentInk }}>{ciclo.semanaCiclo}</Text> de {ciclo.duracao}</Text>
         </View>
       </View>
-      <View style={{ flexDirection: 'row', gap: 4 }} accessibilityLabel={`Semana ${ciclo.semanaCiclo} de 8 do ciclo`}>
-        {Array.from({ length: 8 }, (_, i) => <View key={i} style={{ flex: 1, height: 6, borderRadius: 6, backgroundColor: i < ciclo.semanaCiclo ? cor.accent : cor.line }} />)}
+      <View style={{ flexDirection: 'row', gap: 4 }} accessibilityLabel={`Semana ${ciclo.semanaCiclo} de ${ciclo.duracao} do ciclo`}>
+        {Array.from({ length: ciclo.duracao }, (_, i) => <View key={i} style={{ flex: 1, height: 6, borderRadius: 6, backgroundColor: i < ciclo.semanaCiclo ? cor.accent : cor.line }} />)}
       </View>
-      {alivio ? <T v="pequeno">Semana 8: alívio. As sugestões de carga ficam 10% mais leves.</T> : null}
+      {alivio ? <T v="pequeno">Última semana do ciclo: alívio. As sugestões de carga ficam 10% mais leves.</T> : null}
 
       <Cartao onPress={() => router.push('/checkin')} style={{ flexDirection: 'row', alignItems: 'center' }}>
         <PontoSemaforo valor={checkin?.semaforo ?? null} />

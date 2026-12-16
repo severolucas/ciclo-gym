@@ -30,7 +30,7 @@ export type ItemTreino = {
 };
 
 export type Treino = { id: string; letra: string; nome: string; dias_semana: number[]; ordem: number; serie_id: string };
-export type Serie = { id: string; nome: string; descricao: string | null; inicio: string | null; ciclo_8_semanas: boolean };
+export type Serie = { id: string; nome: string; descricao: string | null; inicio: string | null; duracao_ciclo_semanas: number };
 
 export type Checkin = {
   id?: string;
@@ -63,6 +63,8 @@ export async function usuarioId() {
 export async function estadoEntrada() {
   const uid = await usuarioId();
   if (!uid) return 'sem_login' as const;
+  const { data: pf } = await supabase.from('perfis').select('nome').eq('id', uid).maybeSingle();
+  if (!pf?.nome?.trim()) return 'perfil' as const;
   const { data: cons } = await supabase.from('consentimentos').select('id').eq('tipo', 'dados_saude').eq('aceito', true).limit(1);
   if (!cons?.length) return 'consentimento' as const;
   const { data: serie } = await supabase.from('series').select('id').eq('user_id', uid).eq('ativa', true).is('deleted_at', null).limit(1);
@@ -86,7 +88,7 @@ export async function ehPro() {
 // ---------- séries e treinos ----------
 export async function serieAtiva(): Promise<{ serie: Serie; treinos: Treino[] } | null> {
   const uid = await usuarioId();
-  const { data: s } = await supabase.from('series').select('id, nome, descricao, inicio, ciclo_8_semanas')
+  const { data: s } = await supabase.from('series').select('id, nome, descricao, inicio, duracao_ciclo_semanas')
     .eq('user_id', uid!).eq('ativa', true).is('deleted_at', null).maybeSingle();
   if (!s) return null;
   const { data: t } = await supabase.from('treinos').select('id, letra, nome, dias_semana, ordem, serie_id')
@@ -106,12 +108,15 @@ export async function seriesProntas() {
   return (data ?? []) as { id: string; nome: string; descricao: string | null }[];
 }
 
-/** Semana contínua desde o início da série e posição no ciclo de 8 semanas. */
-export function posicaoCiclo(inicio: string | null, hoje = new Date()) {
+/** Duração de ciclo escolhida pelo usuário (em semanas). */
+export const DURACOES_CICLO = [4, 6, 8, 12] as const;
+
+/** Semana contínua desde o início da série e posição no ciclo escolhido (duração em semanas). */
+export function posicaoCiclo(inicio: string | null, duracao = 8, hoje = new Date()) {
   const base = inicio ? new Date(inicio + 'T00:00:00') : hoje;
   const dias = Math.max(0, Math.floor((hoje.getTime() - base.getTime()) / 86400000));
   const semana = Math.floor(dias / 7) + 1;
-  return { semana, ciclo: Math.floor((semana - 1) / 8) + 1, semanaCiclo: ((semana - 1) % 8) + 1 };
+  return { semana, ciclo: Math.floor((semana - 1) / duracao) + 1, semanaCiclo: ((semana - 1) % duracao) + 1, duracao };
 }
 
 /** Treino de hoje pelo dia da semana; se não houver, o próximo. */
@@ -215,4 +220,19 @@ export async function sessoesDaSemana() {
   seg.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   const { data } = await supabase.from('sessoes').select('id, data').gte('data', hojeISO(seg)).not('terminou_em', 'is', null).is('deleted_at', null);
   return data ?? [];
+}
+
+// Primeira abertura: nome obrigatório; telefone, WhatsApp e outro e-mail são opcionais.
+export async function salvarPerfilInicial(dados: { nome: string; telefone?: string; whatsapp?: string; email_alternativo?: string }) {
+  const uid = await usuarioId();
+  if (!uid) throw new Error('Sem login');
+  // update (e não upsert): a linha do perfil já é criada no cadastro, e o upsert exigiria
+  // política de INSERT na tabela perfis, que não existe.
+  const { error } = await supabase.from('perfis').update({
+    nome: dados.nome.trim(),
+    telefone: dados.telefone?.trim() || null,
+    whatsapp: dados.whatsapp?.trim() || null,
+    email_alternativo: dados.email_alternativo?.trim() || null,
+  }).eq('id', uid);
+  if (error) throw error;
 }

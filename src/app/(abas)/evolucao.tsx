@@ -70,7 +70,7 @@ export default function Evolucao() {
           <>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
               <Text style={texto.numeroXl}>{String(ult).replace('.', ',')} <Text style={[texto.pequeno, { fontFamily: fonte.sansMedium, fontSize: 15 }]}>{u.u}</Text></Text>
-              {serie.length > 1 ? <T v="pequeno">{(ult! - pri!) >= 0 ? '+' : '−'}{Math.abs(Math.round((ult! - pri!) * 10) / 10).toString().replace('.', ',')} {u.u} em 8 semanas</T> : null}
+              {serie.length > 1 ? <T v="pequeno">{(ult! - pri!) >= 0 ? '+' : '−'}{Math.abs(Math.round((ult! - pri!) * 10) / 10).toString().replace('.', ',')} {u.u} neste ciclo</T> : null}
             </View>
             <Grafico pontos={serie.map((x) => x.v)} />
           </>
