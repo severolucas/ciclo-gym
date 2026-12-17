@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.ciclogym",
+      "sha256_cert_fingerprints": [
+        "29:10:7F:29:4F:FE:2F:39:14:61:FA:A7:DE:B5:DB:54:4F:44:67:EF:3C:32:97:C4:CC:A8:E6:5A:15:E8:81:99"
+      ]
+    }
+  }
+]
