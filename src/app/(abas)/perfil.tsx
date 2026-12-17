@@ -30,7 +30,7 @@ export default function Perfil() {
   }
 
   async function exportar() {
-    const tabelas = ['perfis', 'consentimentos', 'checkins', 'sessoes', 'sessao_series', 'medicamentos', 'medicamento_tomadas', 'agua_registros'];
+    const tabelas = ['perfis', 'consentimentos', 'checkins', 'medidas', 'saude_leituras', 'sessoes', 'sessao_series', 'medicamentos', 'medicamento_tomadas', 'agua_registros'];
     const dados: Record<string, unknown> = {};
     for (const t of tabelas) dados[t] = (await supabase.from(t).select('*')).data;
     const json = JSON.stringify(dados, null, 2);
