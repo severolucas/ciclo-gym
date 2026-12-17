@@ -58,6 +58,10 @@ export default function AceitarConvite() {
         </Cartao>
       ))}
 
+      <Cartao style={{ marginTop: 10 }}>
+        <T v="rotulo">Seu nome, telefone, WhatsApp e e-mail alternativo (se você preencheu) ficam visíveis para este personal, enquanto o vínculo estiver ativo.</T>
+      </Cartao>
+
       {erro ? <T v="rotulo" style={{ color: '#E06060', marginTop: 8 }}>{erro}</T> : null}
     </Tela>
   );
