@@ -1,0 +1,793 @@
+{
+  "_aviso": "Dados inventados para prints. Nenhum dado real. Data de referência: 16/12/2026 (America/Sao_Paulo).",
+  "usuario": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "email": "camila.demo@exemplo.invalid",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "app_metadata": {},
+    "user_metadata": {},
+    "created_at": "2026-11-16T12:00:00-03:00"
+  },
+  "perfis": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "nome": "Camila Ferreira",
+      "foco": "hipertrofia",
+      "experiencia": "intermediario",
+      "dias_semana": [
+        1,
+        3,
+        5
+      ],
+      "local_treino": "academia",
+      "tempo_treino_min": 60,
+      "unidade_peso": "kg",
+      "meta_agua_ml": 2500,
+      "tema": "escuro",
+      "e_personal": false,
+      "semanas_ciclo_habitual": 8,
+      "telefone": null,
+      "whatsapp": null,
+      "email_alternativo": null,
+      "created_at": "2026-11-16T12:00:00-03:00",
+      "updated_at": "2026-12-16T08:00:00-03:00"
+    }
+  ],
+  "consentimentos": [
+    {
+      "id": "c0000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "tipo": "dados_saude",
+      "aceito": true,
+      "versao_texto": "v1",
+      "created_at": "2026-11-16T12:05:00-03:00"
+    }
+  ],
+  "grupos_musculares": [
+    {
+      "id": "pernas",
+      "nome": "Pernas",
+      "ordem": 1
+    },
+    {
+      "id": "costas",
+      "nome": "Costas",
+      "ordem": 2
+    },
+    {
+      "id": "peito",
+      "nome": "Peito",
+      "ordem": 3
+    },
+    {
+      "id": "ombros",
+      "nome": "Ombros",
+      "ordem": 4
+    },
+    {
+      "id": "bracos",
+      "nome": "Braços",
+      "ordem": 5
+    }
+  ],
+  "exercicios": [
+    {
+      "id": "e0000000-0000-4000-8000-000000000001",
+      "slug": "agachamento",
+      "nome": "Agachamento livre",
+      "grupo_id": "pernas",
+      "musculos": [
+        "quad",
+        "glute"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "incremento_kg": 2.5,
+      "faixa_min": 6,
+      "faixa_max": 10,
+      "passos": [
+        "Pés na largura dos ombros",
+        "Desça com o quadril para trás",
+        "Suba empurrando o chão"
+      ],
+      "erros_comuns": [
+        "Joelhos entrando para dentro",
+        "Calcanhar saindo do chão"
+      ],
+      "ilustracao": {
+        "gerador": "agachamento"
+      },
+      "busca_video": null,
+      "ativo": true,
+      "updated_at": "2026-11-16T12:00:00-03:00"
+    },
+    {
+      "id": "e0000000-0000-4000-8000-000000000002",
+      "slug": "remada",
+      "nome": "Remada curvada com barra",
+      "grupo_id": "costas",
+      "musculos": [
+        "lat"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "incremento_kg": 2.5,
+      "faixa_min": 6,
+      "faixa_max": 10,
+      "passos": [
+        "Tronco inclinado, coluna neutra",
+        "Puxe a barra até o abdômen"
+      ],
+      "erros_comuns": [
+        "Balançar o tronco",
+        "Puxar com os braços e não com as costas"
+      ],
+      "ilustracao": {
+        "gerador": "remada"
+      },
+      "busca_video": null,
+      "ativo": true,
+      "updated_at": "2026-11-16T12:00:00-03:00"
+    },
+    {
+      "id": "e0000000-0000-4000-8000-000000000003",
+      "slug": "stiff",
+      "nome": "Stiff com halteres",
+      "grupo_id": "pernas",
+      "musculos": [
+        "ham",
+        "glute"
+      ],
+      "equipamento": "halter",
+      "tipo": "composto",
+      "incremento_kg": 1,
+      "faixa_min": 8,
+      "faixa_max": 12,
+      "passos": [
+        "Joelhos levemente flexionados",
+        "Desça o peso rente às pernas"
+      ],
+      "erros_comuns": [
+        "Arredondar as costas"
+      ],
+      "ilustracao": {
+        "gerador": "stiff"
+      },
+      "busca_video": null,
+      "ativo": true,
+      "updated_at": "2026-11-16T12:00:00-03:00"
+    },
+    {
+      "id": "e0000000-0000-4000-8000-000000000004",
+      "slug": "afundo",
+      "nome": "Afundo com halteres",
+      "grupo_id": "pernas",
+      "musculos": [
+        "quad",
+        "glute"
+      ],
+      "equipamento": "halter",
+      "tipo": "composto",
+      "incremento_kg": 1,
+      "faixa_min": 8,
+      "faixa_max": 12,
+      "passos": [
+        "Dê um passo longo à frente",
+        "Desça até o joelho de trás quase tocar o chão"
+      ],
+      "erros_comuns": [
+        "Joelho da frente passando da ponta do pé"
+      ],
+      "ilustracao": {
+        "gerador": "afundo"
+      },
+      "busca_video": null,
+      "ativo": true,
+      "updated_at": "2026-11-16T12:00:00-03:00"
+    },
+    {
+      "id": "e0000000-0000-4000-8000-000000000005",
+      "slug": "legpress",
+      "nome": "Leg press 45°",
+      "grupo_id": "pernas",
+      "musculos": [
+        "quad",
+        "glute"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "incremento_kg": 5,
+      "faixa_min": 10,
+      "faixa_max": 15,
+      "passos": [
+        "Costas apoiadas no encosto",
+        "Empurre a plataforma sem travar o joelho"
+      ],
+      "erros_comuns": [
+        "Tirar o quadril do encosto"
+      ],
+      "ilustracao": {
+        "gerador": "legpress"
+      },
+      "busca_video": null,
+      "ativo": true,
+      "updated_at": "2026-11-16T12:00:00-03:00"
+    },
+    {
+      "id": "e0000000-0000-4000-8000-000000000006",
+      "slug": "extensora",
+      "nome": "Cadeira extensora",
+      "grupo_id": "pernas",
+      "musculos": [
+        "quad"
+      ],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "incremento_kg": 2.5,
+      "faixa_min": 12,
+      "faixa_max": 15,
+      "passos": [
+        "Ajuste o apoio no tornozelo",
+        "Estique as pernas e segure 1 segundo"
+      ],
+      "erros_comuns": [
+        "Usar impulso"
+      ],
+      "ilustracao": {
+        "gerador": "extensora"
+      },
+      "busca_video": null,
+      "ativo": true,
+      "updated_at": "2026-11-16T12:00:00-03:00"
+    },
+    {
+      "id": "e0000000-0000-4000-8000-000000000007",
+      "slug": "flexora",
+      "nome": "Mesa flexora",
+      "grupo_id": "pernas",
+      "musculos": [
+        "ham"
+      ],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "incremento_kg": 2.5,
+      "faixa_min": 10,
+      "faixa_max": 15,
+      "passos": [
+        "Alinhe o eixo do joelho com a máquina",
+        "Flexione e volte devagar"
+      ],
+      "erros_comuns": [
+        "Levantar o quadril do banco"
+      ],
+      "ilustracao": {
+        "gerador": "flexora"
+      },
+      "busca_video": null,
+      "ativo": true,
+      "updated_at": "2026-11-16T12:00:00-03:00"
+    },
+    {
+      "id": "e0000000-0000-4000-8000-000000000008",
+      "slug": "bulgaro",
+      "nome": "Agachamento búlgaro",
+      "grupo_id": "pernas",
+      "musculos": [
+        "quad",
+        "glute"
+      ],
+      "equipamento": "halter",
+      "tipo": "composto",
+      "incremento_kg": 1,
+      "faixa_min": 8,
+      "faixa_max": 12,
+      "passos": [
+        "Pé de trás apoiado no banco",
+        "Desça controlando o movimento"
+      ],
+      "erros_comuns": [
+        "Inclinar demais o tronco"
+      ],
+      "ilustracao": {
+        "gerador": "bulgaro"
+      },
+      "busca_video": null,
+      "ativo": true,
+      "updated_at": "2026-11-16T12:00:00-03:00"
+    }
+  ],
+  "exercicio_alternativas": [],
+  "series": [
+    {
+      "id": "5e000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "criada_por": null,
+      "nome": "Hipertrofia 8 semanas",
+      "descricao": "Ciclo de força e volume, 3 treinos por semana",
+      "pronta": false,
+      "ativa": true,
+      "ciclo_8_semanas": true,
+      "inicio": "2026-11-16",
+      "created_at": "2026-11-16T12:00:00-03:00",
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null,
+      "duracao_ciclo_semanas": 8
+    }
+  ],
+  "treinos": [
+    {
+      "id": "7a000000-0000-4000-8000-000000000001",
+      "serie_id": "5e000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "letra": "A",
+      "nome": "Corpo todo",
+      "dias_semana": [
+        1,
+        3,
+        5
+      ],
+      "ordem": 1,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "7a000000-0000-4000-8000-000000000002",
+      "serie_id": "5e000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "letra": "B",
+      "nome": "Pernas e glúteos",
+      "dias_semana": [
+        2,
+        4
+      ],
+      "ordem": 2,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "7a000000-0000-4000-8000-000000000003",
+      "serie_id": "5e000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "letra": "C",
+      "nome": "Costas e posterior",
+      "dias_semana": [
+        6
+      ],
+      "ordem": 3,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    }
+  ],
+  "treino_exercicios": [
+    {
+      "id": "3e000000-0000-4000-8000-000000000001",
+      "treino_id": "7a000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000001",
+      "ordem": 1,
+      "series": 3,
+      "reps_min": 6,
+      "reps_max": 10,
+      "descanso_s": 120,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-000000000002",
+      "treino_id": "7a000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000002",
+      "ordem": 2,
+      "series": 3,
+      "reps_min": 6,
+      "reps_max": 10,
+      "descanso_s": 120,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-000000000003",
+      "treino_id": "7a000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000003",
+      "ordem": 3,
+      "series": 3,
+      "reps_min": 8,
+      "reps_max": 12,
+      "descanso_s": 90,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-000000000004",
+      "treino_id": "7a000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000004",
+      "ordem": 4,
+      "series": 3,
+      "reps_min": 8,
+      "reps_max": 12,
+      "descanso_s": 90,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-000000000005",
+      "treino_id": "7a000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000007",
+      "ordem": 5,
+      "series": 3,
+      "reps_min": 10,
+      "reps_max": 15,
+      "descanso_s": 60,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-000000000006",
+      "treino_id": "7a000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000005",
+      "ordem": 6,
+      "series": 3,
+      "reps_min": 10,
+      "reps_max": 15,
+      "descanso_s": 90,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-000000000007",
+      "treino_id": "7a000000-0000-4000-8000-000000000002",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000005",
+      "ordem": 1,
+      "series": 4,
+      "reps_min": 10,
+      "reps_max": 15,
+      "descanso_s": 90,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-000000000008",
+      "treino_id": "7a000000-0000-4000-8000-000000000002",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000006",
+      "ordem": 2,
+      "series": 3,
+      "reps_min": 12,
+      "reps_max": 15,
+      "descanso_s": 60,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-000000000009",
+      "treino_id": "7a000000-0000-4000-8000-000000000002",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000008",
+      "ordem": 3,
+      "series": 3,
+      "reps_min": 8,
+      "reps_max": 12,
+      "descanso_s": 90,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-00000000000a",
+      "treino_id": "7a000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000002",
+      "ordem": 1,
+      "series": 4,
+      "reps_min": 8,
+      "reps_max": 12,
+      "descanso_s": 90,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "3e000000-0000-4000-8000-00000000000b",
+      "treino_id": "7a000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000007",
+      "ordem": 2,
+      "series": 3,
+      "reps_min": 10,
+      "reps_max": 15,
+      "descanso_s": 60,
+      "updated_at": "2026-11-16T12:00:00-03:00",
+      "deleted_at": null
+    }
+  ],
+  "sessoes": [
+    {
+      "id": "5b000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "treino_id": "7a000000-0000-4000-8000-000000000001",
+      "data": "2026-12-09",
+      "ciclo": 1,
+      "semana_ciclo": 2,
+      "semana_leve": false,
+      "iniciou_em": "2026-12-09T07:10:00-03:00",
+      "terminou_em": "2026-12-09T08:05:00-03:00",
+      "esforco": 7,
+      "updated_at": "2026-12-09T08:05:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "5b000000-0000-4000-8000-000000000002",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "treino_id": "7a000000-0000-4000-8000-000000000002",
+      "data": "2026-12-11",
+      "ciclo": 1,
+      "semana_ciclo": 2,
+      "semana_leve": false,
+      "iniciou_em": "2026-12-11T19:30:00-03:00",
+      "terminou_em": "2026-12-11T20:24:00-03:00",
+      "esforco": 8,
+      "updated_at": "2026-12-11T20:24:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "5b000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "treino_id": "7a000000-0000-4000-8000-000000000001",
+      "data": "2026-12-14",
+      "ciclo": 1,
+      "semana_ciclo": 3,
+      "semana_leve": false,
+      "iniciou_em": "2026-12-14T07:05:00-03:00",
+      "terminou_em": "2026-12-14T08:00:00-03:00",
+      "esforco": 7,
+      "updated_at": "2026-12-14T08:00:00-03:00",
+      "deleted_at": null
+    }
+  ],
+  "sessao_series": [
+    {
+      "id": "5c000000-0000-4000-8000-000000000001",
+      "sessao_id": "5b000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000001",
+      "trocado_de": null,
+      "numero": 1,
+      "carga_kg": 60,
+      "reps": 8,
+      "concluida": true,
+      "extra": false,
+      "updated_at": "2026-12-14T07:20:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "5c000000-0000-4000-8000-000000000002",
+      "sessao_id": "5b000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000001",
+      "trocado_de": null,
+      "numero": 2,
+      "carga_kg": 60,
+      "reps": 8,
+      "concluida": true,
+      "extra": false,
+      "updated_at": "2026-12-14T07:24:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "5c000000-0000-4000-8000-000000000003",
+      "sessao_id": "5b000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000001",
+      "trocado_de": null,
+      "numero": 3,
+      "carga_kg": 60,
+      "reps": 7,
+      "concluida": true,
+      "extra": false,
+      "updated_at": "2026-12-14T07:28:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "5c000000-0000-4000-8000-000000000004",
+      "sessao_id": "5b000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000002",
+      "trocado_de": null,
+      "numero": 1,
+      "carga_kg": 40,
+      "reps": 10,
+      "concluida": true,
+      "extra": false,
+      "updated_at": "2026-12-14T07:40:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "5c000000-0000-4000-8000-000000000005",
+      "sessao_id": "5b000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000002",
+      "trocado_de": null,
+      "numero": 2,
+      "carga_kg": 40,
+      "reps": 9,
+      "concluida": true,
+      "extra": false,
+      "updated_at": "2026-12-14T07:44:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "5c000000-0000-4000-8000-000000000006",
+      "sessao_id": "5b000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "exercicio_id": "e0000000-0000-4000-8000-000000000003",
+      "trocado_de": null,
+      "numero": 1,
+      "carga_kg": 14,
+      "reps": 10,
+      "concluida": true,
+      "extra": false,
+      "updated_at": "2026-12-14T07:55:00-03:00",
+      "deleted_at": null
+    }
+  ],
+  "checkins": [
+    {
+      "id": "4c000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "data": "2026-12-16",
+      "semaforo": "verde",
+      "semaforo_sugerido": "verde",
+      "peso_kg": 64.2,
+      "cintura_cm": 74,
+      "sono_h": 7.5,
+      "sono_qualidade": 4,
+      "energia": 4,
+      "fc_repouso": 62,
+      "sintomas": null,
+      "observacoes": null,
+      "origem": "app",
+      "updated_at": "2026-12-16T08:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "4c000000-0000-4000-8000-000000000002",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "data": "2026-12-14",
+      "semaforo": "verde",
+      "semaforo_sugerido": "verde",
+      "peso_kg": 64.5,
+      "cintura_cm": 74.5,
+      "sono_h": 7,
+      "sono_qualidade": 3,
+      "energia": 4,
+      "fc_repouso": 63,
+      "sintomas": null,
+      "observacoes": null,
+      "origem": "app",
+      "updated_at": "2026-12-14T07:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "4c000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "data": "2026-12-11",
+      "semaforo": "amarelo",
+      "semaforo_sugerido": "amarelo",
+      "peso_kg": 64.8,
+      "cintura_cm": 75,
+      "sono_h": 6,
+      "sono_qualidade": 2,
+      "energia": 3,
+      "fc_repouso": 66,
+      "sintomas": null,
+      "observacoes": null,
+      "origem": "app",
+      "updated_at": "2026-12-11T07:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "4c000000-0000-4000-8000-000000000004",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "data": "2026-12-09",
+      "semaforo": "verde",
+      "semaforo_sugerido": "verde",
+      "peso_kg": 65.1,
+      "cintura_cm": 75.5,
+      "sono_h": 7.5,
+      "sono_qualidade": 4,
+      "energia": 4,
+      "fc_repouso": 61,
+      "sintomas": null,
+      "observacoes": null,
+      "origem": "app",
+      "updated_at": "2026-12-09T07:00:00-03:00",
+      "deleted_at": null
+    }
+  ],
+  "agua_registros": [
+    {
+      "id": "a0000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "data": "2026-12-16",
+      "ml": 250,
+      "registrado_em": "2026-12-16T08:10:00-03:00",
+      "updated_at": "2026-12-16T08:10:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000002",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "data": "2026-12-16",
+      "ml": 500,
+      "registrado_em": "2026-12-16T11:30:00-03:00",
+      "updated_at": "2026-12-16T11:30:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000003",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "data": "2026-12-16",
+      "ml": 250,
+      "registrado_em": "2026-12-16T14:00:00-03:00",
+      "updated_at": "2026-12-16T14:00:00-03:00",
+      "deleted_at": null
+    }
+  ],
+  "medicamentos": [
+    {
+      "id": "d0000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "nome": "Creatina",
+      "dose_texto": "3 g",
+      "frequencia": "diaria",
+      "dias_semana": [],
+      "horarios": [
+        "08:00"
+      ],
+      "lembrete": true,
+      "ativo": true,
+      "updated_at": "2026-11-20T09:00:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "d0000000-0000-4000-8000-000000000002",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "nome": "Vitamina D",
+      "dose_texto": "2000 UI",
+      "frequencia": "diaria",
+      "dias_semana": [],
+      "horarios": [
+        "12:30"
+      ],
+      "lembrete": false,
+      "ativo": true,
+      "updated_at": "2026-11-20T09:00:00-03:00",
+      "deleted_at": null
+    }
+  ],
+  "medicamento_tomadas": [
+    {
+      "id": "f0000000-0000-4000-8000-000000000001",
+      "medicamento_id": "d0000000-0000-4000-8000-000000000001",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "previsto_para": "2026-12-16T08:00:00-03:00",
+      "tomado_em": "2026-12-16T08:04:00-03:00",
+      "updated_at": "2026-12-16T08:04:00-03:00",
+      "deleted_at": null
+    },
+    {
+      "id": "f0000000-0000-4000-8000-000000000002",
+      "medicamento_id": "d0000000-0000-4000-8000-000000000002",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "previsto_para": "2026-12-16T12:30:00-03:00",
+      "tomado_em": null,
+      "updated_at": "2026-12-16T12:30:00-03:00",
+      "deleted_at": null
+    }
+  ],
+  "assinaturas": []
+}
