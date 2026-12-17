@@ -2,7 +2,16 @@ import { useCallback, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { openHealthConnectSettings } from 'react-native-health-connect';
-import { TIPOS_SAUDE, pedirPermissoesSaude, resumoSaude, saudeDisponivel, tiposLiberados, type ResumoSaude } from '@/lib/saude';
+import {
+  TIPOS_SAUDE,
+  consentimentoSaude,
+  definirConsentimentoSaude,
+  pedirPermissoesSaude,
+  resumoSaude,
+  saudeDisponivel,
+  tiposLiberados,
+  type ResumoSaude,
+} from '@/lib/saude';
 import { Botao, Cabecalho, Cartao, Chip, T, Tela } from '@/components/ui';
 
 type Estado = 'carregando' | 'indisponivel' | 'atualizar' | 'ok';
@@ -13,6 +22,7 @@ function dataCurta(iso: string) {
 
 export default function Saude() {
   const [estado, setEstado] = useState<Estado>('carregando');
+  const [consentido, setConsentido] = useState(false);
   const [liberados, setLiberados] = useState<Set<string>>(new Set());
   const [resumo, setResumo] = useState<ResumoSaude>({});
   const [ocupado, setOcupado] = useState(false);
@@ -22,6 +32,10 @@ export default function Saude() {
     const disponivel = await saudeDisponivel();
     setEstado(disponivel);
     if (disponivel !== 'ok') return;
+    const aceito = consentimentoSaude();
+    setConsentido(aceito);
+    // Sem consentimento do app, não lemos nada, mesmo com a permissão do Android concedida.
+    if (!aceito) return;
     const tipos = await tiposLiberados();
     setLiberados(new Set(tipos));
     setResumo(await resumoSaude(tipos));
@@ -31,10 +45,12 @@ export default function Saude() {
     carregar().catch(() => setErro('Não consegui ler os dados de saúde agora.'));
   }, []));
 
-  async function conectar() {
+  async function concordarELiberar() {
     setErro(null);
     setOcupado(true);
     try {
+      definirConsentimentoSaude(true);
+      setConsentido(true);
       const tipos = await pedirPermissoesSaude();
       setLiberados(new Set(tipos));
       setResumo(await resumoSaude(tipos));
@@ -43,6 +59,13 @@ export default function Saude() {
     } finally {
       setOcupado(false);
     }
+  }
+
+  function retirarConsentimento() {
+    definirConsentimentoSaude(false);
+    setConsentido(false);
+    setLiberados(new Set());
+    setResumo({});
   }
 
   return (
@@ -63,6 +86,19 @@ export default function Saude() {
           <T v="pequeno">Instale o Health Connect pela Google Play e volte aqui.</T>
           <Botao titulo="Abrir configurações" onPress={() => openHealthConnectSettings()} />
         </Cartao>
+      ) : estado === 'ok' && !consentido ? (
+        <Cartao>
+          <T v="subtitulo">Antes de começar</T>
+          <T v="corpo">
+            Para mostrar seus dados de saúde, o Ciclo Gym precisa ler do Health Connect: peso, frequência cardíaca em repouso, passos e sono.
+          </T>
+          <T v="corpo">
+            Esses números ficam só no seu celular. Não enviamos para o nosso servidor, não compartilhamos com nenhum personal e não usamos para anúncios.
+          </T>
+          <T v="pequeno">Você pode retirar este consentimento quando quiser, nesta mesma tela.</T>
+          <Botao titulo="Concordar e liberar" nivel="principal" carregando={ocupado} onPress={concordarELiberar} />
+          <Botao titulo="Agora não" onPress={() => router.back()} />
+        </Cartao>
       ) : estado === 'ok' ? (
         <>
           <Cartao>
@@ -74,7 +110,7 @@ export default function Saude() {
               </View>
             ))}
             {liberados.size < TIPOS_SAUDE.length ? (
-              <Botao titulo="Liberar dados" nivel="principal" carregando={ocupado} onPress={conectar} />
+              <Botao titulo="Liberar dados" nivel="principal" carregando={ocupado} onPress={concordarELiberar} />
             ) : null}
             <T v="pequeno">Nesta versão os dados ficam só no seu celular. Nada é enviado ao servidor nem ao seu personal.</T>
           </Cartao>
@@ -87,6 +123,7 @@ export default function Saude() {
             <T v="corpo">Sono (média 7 dias): {resumo.sonoMediaH !== undefined ? `${resumo.sonoMediaH} h` : 'sem registro'}</T>
           </Cartao>
 
+          <Botao titulo="Retirar meu consentimento" onPress={retirarConsentimento} />
           <Botao titulo="Gerenciar no Health Connect" onPress={() => openHealthConnectSettings()} />
         </>
       ) : null}
