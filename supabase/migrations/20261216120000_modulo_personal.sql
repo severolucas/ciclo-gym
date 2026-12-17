@@ -284,3 +284,65 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke execute on function public.vagas_personal(uuid) from public, anon;
 grant execute on function public.vagas_personal(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 10) Ficha de início do aluno e medições (rotina, pelo aluno ou pelo personal)
+-- ---------------------------------------------------------------------------
+-- Todos os campos são opcionais. Ficha: consentimento 'compartilhar:treinos'. Medidas: 'compartilhar:saude'.
+create table if not exists public.fichas_aluno (
+  user_id         uuid primary key references public.perfis(id) on delete cascade,
+  nome_completo   text check (char_length(nome_completo) <= 120),
+  idade           smallint check (idade between 10 and 120),
+  altura_cm       numeric(5,1) check (altura_cm between 80 and 250),
+  dias_por_semana smallint check (dias_por_semana between 1 and 7),
+  preenchido_por  uuid references public.perfis(id),
+  atualizado_em   timestamptz not null default now()
+);
+
+create table if not exists public.medidas (
+  id             uuid primary key default gen_random_uuid(),
+  user_id        uuid not null references public.perfis(id) on delete cascade,
+  data           date not null default current_date,
+  peso_kg        numeric(5,2) check (peso_kg between 20 and 400),
+  cintura_cm     numeric(5,1) check (cintura_cm between 30 and 200),
+  quadril_cm     numeric(5,1) check (quadril_cm between 30 and 200),
+  braco_cm       numeric(5,1) check (braco_cm between 10 and 80),
+  coxa_cm        numeric(5,1) check (coxa_cm between 20 and 120),
+  origem         text not null default 'aluno' check (origem in ('aluno', 'personal')),
+  registrado_por uuid references public.perfis(id),
+  criado_em      timestamptz not null default now(),
+  deleted_at     timestamptz
+);
+create index if not exists medidas_user_data on public.medidas (user_id, data);
+
+alter table public.fichas_aluno enable row level security;
+alter table public.medidas enable row level security;
+revoke all on public.fichas_aluno, public.medidas from anon;
+grant select, insert, update on public.fichas_aluno to authenticated;
+grant select, insert, update on public.medidas to authenticated;
+
+create policy "ficha: aluno gerencia a própria" on public.fichas_aluno for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "medidas: aluno gerencia as próprias" on public.medidas for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+
+create policy "ficha: personal lê com consentimento" on public.fichas_aluno for select to authenticated
+  using (public.tem_vinculo_ativo((select auth.uid()), user_id)
+         and public.tem_consentimento(user_id, 'compartilhar:treinos'));
+create policy "ficha: personal preenche com consentimento" on public.fichas_aluno for insert to authenticated
+  with check (preenchido_por = (select auth.uid()) and public.eh_personal((select auth.uid()))
+              and public.tem_vinculo_ativo((select auth.uid()), user_id)
+              and public.tem_consentimento(user_id, 'compartilhar:treinos'));
+create policy "ficha: personal atualiza com consentimento" on public.fichas_aluno for update to authenticated
+  using (public.tem_vinculo_ativo((select auth.uid()), user_id)
+         and public.tem_consentimento(user_id, 'compartilhar:treinos'))
+  with check (preenchido_por = (select auth.uid()) and public.tem_vinculo_ativo((select auth.uid()), user_id));
+
+create policy "medidas: personal lê com consentimento" on public.medidas for select to authenticated
+  using (public.tem_vinculo_ativo((select auth.uid()), user_id)
+         and public.tem_consentimento(user_id, 'compartilhar:saude'));
+create policy "medidas: personal registra com consentimento" on public.medidas for insert to authenticated
+  with check (registrado_por = (select auth.uid()) and origem = 'personal'
+              and public.eh_personal((select auth.uid()))
+              and public.tem_vinculo_ativo((select auth.uid()), user_id)
+              and public.tem_consentimento(user_id, 'compartilhar:saude'));
