@@ -8,7 +8,7 @@ import { Icone } from './Icone';
 
 export function Tela({ children, rodape, rolar = true, padding = 16 }: { children: ReactNode; rodape?: ReactNode; rolar?: boolean; padding?: number }) {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: cor.bg }} edges={['top']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: cor.bg }} edges={['top', 'bottom']}>
       {rolar ? (
         <ScrollView contentContainerStyle={{ padding, gap: 16, paddingBottom: 32 }} keyboardShouldPersistTaps="handled">{children}</ScrollView>
       ) : (
@@ -213,7 +213,7 @@ export function Carregando() {
 }
 
 export const s = StyleSheet.create({
-  rodape: { padding: 16, paddingBottom: 28, borderTopWidth: 1, borderTopColor: cor.line, backgroundColor: cor.bg },
+  rodape: { padding: 16, borderTopWidth: 1, borderTopColor: cor.line, backgroundColor: cor.bg },
   icoBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 16, borderRadius: raio.md, borderWidth: 1, borderColor: cor.lineStrong },
   btnTxt: { fontFamily: fonte.sansSemi, fontSize: 15 },

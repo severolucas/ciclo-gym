@@ -52,6 +52,14 @@ export default function Alunos() {
     <Tela rodape={<Botao titulo="Convidar aluno" nivel="principal" grande onPress={() => router.push('/personal/convite')} />}>
       <Cabecalho titulo="Meus alunos" subtitulo={vagas ? `${vagas.alunos_ativos} de ${vagas.limite_plano} vagas do plano` : undefined} voltar={() => router.back()} />
 
+      <Cartao>
+        <T v="titulo">Meu treino</T>
+        <T v="pequeno">Seu próprio treino, do mesmo jeito que seus alunos fazem.</T>
+        <View style={{ marginTop: 8 }}>
+          <Botao titulo="Abrir meu treino" nivel="principal" onPress={() => router.navigate('/treino')} />
+        </View>
+      </Cartao>
+
       {noLimite ? (
         <Dica
           titulo="Você está no limite do plano"

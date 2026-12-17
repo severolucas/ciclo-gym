@@ -9,6 +9,7 @@ import { arredondar, fmtKg, sugerirCarga, type Sugestao } from '@/lib/progressao
 import { cor, fonte, raio, texto } from '@/lib/tema';
 import { Botao, Dica, T, s as ui } from '@/components/ui';
 import { Icone } from '@/components/Icone';
+import { cancelarDescanso, iniciarDescanso, pedirPermissaoDescanso } from '@/lib/descanso';
 import { Ilustracao } from '@/components/Ilustracao';
 
 type Linha = { carga: string; reps: string; feita: boolean; extra: boolean };
@@ -44,6 +45,9 @@ export default function ModoTreino() {
     })();
   }, [treinoId]);
 
+  // Ao sair da tela, tira o timer da tela de bloqueio.
+  useEffect(() => () => { cancelarDescanso().catch(() => {}); }, []);
+
   // Timer de descanso: atualiza a cada 250 ms e encerra sozinho, com vibração no fim.
   useEffect(() => {
     if (!descansoAte) return;
@@ -52,6 +56,7 @@ export default function ModoTreino() {
       setAgora(t);
       if (t >= descansoAte) {
         setDescansoAte(null);
+        cancelarDescanso().catch(() => {});
         if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       }
     }, 250);
@@ -85,8 +90,10 @@ export default function ModoTreino() {
     }));
     if (feita) {
       if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      const fim = Date.now() + atual.item.descanso_s * 1000;
       setAgora(Date.now());
-      setDescansoAte(Date.now() + atual.item.descanso_s * 1000);
+      setDescansoAte(fim);
+      pedirPermissaoDescanso().then(() => iniciarDescanso(fim, `${atual.ex.nome} · próxima série`)).catch(() => {});
     }
   }
 
@@ -145,7 +152,7 @@ export default function ModoTreino() {
   const sug = atual.sug;
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: cor.bg }} edges={['top']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: cor.bg }} edges={['top', 'bottom']}>
       <View style={{ paddingHorizontal: 16, paddingTop: 8, gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Pressable onPress={sair} accessibilityRole="button" accessibilityLabel="Sair do treino" style={[ui.icoBtn, { marginLeft: -8 }]}><Icone nome="fechar" /></Pressable>
@@ -223,21 +230,33 @@ export default function ModoTreino() {
               <T v="rotulo">Descanso</T>
               <Text style={texto.numeroXl}>{Math.floor(restante / 60)}:{String(restante % 60).padStart(2, '0')}</Text>
             </View>
-            <Botao titulo="+15 s" onPress={() => setDescansoAte((d) => (d ?? Date.now()) + 15000)} style={{ height: 36, paddingHorizontal: 10 }} />
-            <Botao titulo="Pular" onPress={() => setDescansoAte(null)} style={{ height: 36, paddingHorizontal: 10 }} />
+            <Botao titulo="+15 s" onPress={() => {
+              const novo = (descansoAte ?? Date.now()) + 15000;
+              setDescansoAte(novo);
+              iniciarDescanso(novo, `${atual.ex.nome} · próxima série`).catch(() => {});
+            }} style={{ height: 36, paddingHorizontal: 10 }} />
+            <Botao titulo="Pular" onPress={() => { setDescansoAte(null); cancelarDescanso().catch(() => {}); }} style={{ height: 36, paddingHorizontal: 10 }} />
           </View>
         ) : null}
       </ScrollView>
 
-      <View style={[ui.rodape, { flexDirection: 'row', gap: 8 }]}>
-        {idx > 0 ? <Botao titulo="Anterior" onPress={() => setIdx(idx - 1)} grande style={{ flex: 0 }} /> : null}
+      <View style={ui.rodape}>
         {!todasFeitas ? (
-          <Botao titulo={`Concluir série ${proxima + 1}`} nivel="principal" grande style={{ flex: 1 }} onPress={() => marcar(proxima)} />
-        ) : idx < ultimoIdx ? (
-          <Botao titulo="Próximo exercício" nivel="principal" grande style={{ flex: 1 }} onPress={() => { setIdx(idx + 1); setDescansoAte(null); }} />
-        ) : (
-          <Botao titulo="Concluir treino" nivel="principal" grande style={{ flex: 1 }} carregando={salvando} onPress={concluir} />
-        )}
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8, marginLeft: -8 }}>
+            {idx > 0 ? <Botao nivel="discreto" titulo="Exercício anterior" onPress={() => irPara(idx - 1)} /> : <View />}
+            {idx < ultimoIdx ? <Botao nivel="discreto" titulo="Pular este exercício" onPress={() => irPara(idx + 1)} /> : <View />}
+          </View>
+        ) : null}
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {idx > 0 && todasFeitas ? <Botao titulo="Anterior" onPress={() => irPara(idx - 1)} grande style={{ flex: 0 }} /> : null}
+          {!todasFeitas ? (
+            <Botao titulo={`Concluir série ${proxima + 1}`} nivel="principal" grande style={{ flex: 1 }} onPress={() => marcar(proxima)} />
+          ) : idx < ultimoIdx ? (
+            <Botao titulo="Próximo exercício" nivel="principal" grande style={{ flex: 1 }} onPress={() => irPara(idx + 1)} />
+          ) : (
+            <Botao titulo="Concluir treino" nivel="principal" grande style={{ flex: 1 }} carregando={salvando} onPress={concluir} />
+          )}
+        </View>
       </View>
 
       <Modal visible={trocando} transparent animationType="slide" onRequestClose={() => setTrocando(false)}>
@@ -261,6 +280,12 @@ export default function ModoTreino() {
       </Modal>
     </SafeAreaView>
   );
+
+  function irPara(i: number) {
+    setIdx(i);
+    setDescansoAte(null);
+    cancelarDescanso().catch(() => {});
+  }
 
   function fechaDica() {
     setEstado((e) => e.map((x, k) => (k === idx ? { ...x, dicaFechada: true } : x)));
