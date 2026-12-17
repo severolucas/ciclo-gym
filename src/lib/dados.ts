@@ -47,7 +47,7 @@ export type Checkin = {
   observacoes?: string | null;
 };
 
-export const VERSAO_CONSENTIMENTO = '2026-11-28';
+export const VERSAO_CONSENTIMENTO = '2026-12-17';
 
 export function hojeISO(d = new Date()) {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);

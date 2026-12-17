@@ -40,6 +40,7 @@ export default function Consentimento() {
       <View style={{ gap: 12 }}>
         <Item icone="cadeado" texto="Ficam na sua conta, protegidos. Não vendemos e não usamos em anúncios." />
         <Item icone="sair" texto="Você exporta ou apaga tudo quando quiser, em Perfil." />
+        <Item icone="info" texto="Dados do Health Connect só são guardados na sua conta se você ativar a opção em Saúde. Passos nunca são guardados." />
         <Item icone="info" texto="O Ciclo Gym organiza seus registros. Não é um app médico: não diagnostica, não prescreve e não substitui consulta." />
       </View>
       <Pressable onPress={() => setOk(!ok)} style={{ flexDirection: 'row', gap: 12, alignItems: 'center', padding: 12, borderRadius: 10, borderWidth: 1, borderColor: cor.line, backgroundColor: cor.surface }}>

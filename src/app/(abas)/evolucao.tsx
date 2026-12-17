@@ -33,8 +33,21 @@ export default function Evolucao() {
 
   useFocusEffect(useCallback(() => {
     const d = new Date(); d.setDate(d.getDate() - 56);
-    supabase.from('checkins').select(`data, ${medida}`).gte('data', hojeISO(d)).not(medida, 'is', null).is('deleted_at', null).order('data')
-      .then(({ data }) => setSerie(((data ?? []) as any[]).map((r) => ({ data: r.data, v: Number(r[medida]) }))));
+    const inicio = hojeISO(d);
+    const dosCheckins = supabase.from('checkins').select(`data, ${medida}`).gte('data', inicio).not(medida, 'is', null).is('deleted_at', null).order('data')
+      .then(({ data }) => ((data ?? []) as any[]).map((r) => ({ data: r.data as string, v: Number(r[medida]) })));
+    // Valores guardados do Health Connect (peso, FC em repouso, sono). O check-in do dia, quando existe, tem prioridade.
+    const tipoSaude = medida === 'cintura_cm' ? null : medida;
+    const dosHealth = tipoSaude
+      ? supabase.from('saude_leituras').select('data, valor').eq('tipo', tipoSaude).gte('data', inicio).is('deleted_at', null).order('data')
+        .then(({ data }) => ((data ?? []) as any[]).map((r) => ({ data: r.data as string, v: Number(r.valor) })))
+      : Promise.resolve([] as { data: string; v: number }[]);
+    Promise.all([dosCheckins, dosHealth]).then(([a, b]) => {
+      const mapa = new Map<string, number>();
+      for (const x of b) mapa.set(x.data, x.v);
+      for (const x of a) mapa.set(x.data, x.v);
+      setSerie([...mapa.entries()].sort(([p], [q]) => (p < q ? -1 : 1)).map(([data, v]) => ({ data, v })));
+    });
   }, [medida]));
 
   const dias = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
