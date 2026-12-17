@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Convite — Ciclo Gym</title>
+  <meta name="theme-color" content="#111418">
+  <link rel="icon" href="../favicon.png">
+  <style>
+    :root{ --bg:#111418; --surface:#181C22; --line:#2C323C; --ink:#ECEFF3; --ink-muted:#98A1AE; --accent:#6E8BFF; --on-accent:#0B1020; }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+    main{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 24px;text-align:center}
+    .logo{width:56px;height:56px;border-radius:14px;margin:0 auto 16px;display:block}
+    h1{font-size:22px;margin:0 0 8px}
+    p{color:var(--ink-muted);font-size:15px;line-height:1.5;margin:0 0 20px}
+    a.botao{display:block;padding:13px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:16px;font-weight:600;text-decoration:none;margin-bottom:12px}
+    a.secundario{display:block;padding:12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font-size:15px;text-decoration:none}
+    .ajuda{margin-top:16px;font-size:13px}
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="../logo.png" alt="Ciclo Gym">
+    <h1>Convite do personal</h1>
+    <p>Toque no botão para abrir o Ciclo Gym e aceitar o convite. Se o app não abrir, instale pela Google Play e toque no link de novo.</p>
+    <a class="botao" id="abrir" href="ciclogym://">Abrir no Ciclo Gym</a>
+    <a class="secundario" href="https://play.google.com/store/apps/details?id=app.ciclogym">Baixar na Google Play</a>
+    <p class="ajuda">O convite vale por 7 dias. Se ele já foi usado ou expirou, peça um novo ao seu personal.</p>
+  </main>
+  <script>
+    // O token vem do caminho: /convite/<token>. Mantemos o mesmo texto codificado que o app já entende.
+    (function () {
+      var marca = '/convite/';
+      var i = window.location.pathname.indexOf(marca);
+      var token = i >= 0 ? window.location.pathname.slice(i + marca.length).replace(/\/+$/, '') : '';
+      if (token) document.getElementById('abrir').setAttribute('href', 'ciclogym://convite/' + token);
+    })();
+  </script>
+</body>
+</html>
