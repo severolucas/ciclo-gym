@@ -55,7 +55,8 @@ export async function criarConvite(): Promise<string> {
 }
 
 export function linkDoConvite(token: string) {
-  return `ciclogym://convite/${encodeURIComponent(token)}`;
+  // Link https: clicável no WhatsApp e no SMS. A página do site abre o app pelo esquema ciclogym://.
+  return `https://ciclogym.com.br/convite/${encodeURIComponent(token)}`;
 }
 
 /** Inativa o aluno: encerra o vínculo e libera a vaga na cota. */
