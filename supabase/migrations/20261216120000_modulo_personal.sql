@@ -126,7 +126,6 @@ declare
   v_convite public.convites;
   v_vinculo uuid;
   v_tipo    text;
-  v_ativos  integer;
 begin
   if auth.uid() is null then
     raise exception 'Entre na conta antes de aceitar o convite';
@@ -146,11 +145,7 @@ begin
     raise exception 'Perfil do aluno não encontrado';
   end if;
 
-  select count(*) into v_ativos from public.vinculos
-   where personal_id = v_convite.personal_id and status = 'ativo';
-  if v_ativos >= public.limite_alunos(v_convite.personal_id) then
-    raise exception 'Este personal já atingiu o limite de alunos do plano';
-  end if;
+  -- Acima do limite do plano o aluno entra e vira custo extra (R$ 7,90/mês), via vagas_personal().
 
   insert into public.vinculos (personal_id, aluno_id)
   values (v_convite.personal_id, auth.uid())
@@ -271,3 +266,21 @@ create policy "checkin: personal lê com consentimento" on public.checkins for s
          and public.tem_consentimento(user_id, 'compartilhar:saude'));
 
 -- medicamentos e medicamento_tomadas: nenhuma policy para o personal. Nunca compartilhados.
+
+-- ---------------------------------------------------------------------------
+-- 9) Cota de alunos: vagas do plano e custo extra
+-- ---------------------------------------------------------------------------
+-- Só vínculo ativo conta. Inativar (encerrar_vinculo) libera a vaga.
+create or replace function public.vagas_personal(p_personal uuid default auth.uid())
+returns table (alunos_ativos integer, limite_plano integer, extras integer, custo_extra_mensal numeric)
+language sql stable security definer set search_path = public as $$
+  with ativos as (
+    select count(*)::integer as n from public.vinculos
+     where personal_id = p_personal and status = 'ativo'
+  ), base as (select public.limite_alunos(p_personal) as lim)
+  select ativos.n, base.lim, greatest(ativos.n - base.lim, 0),
+         round(greatest(ativos.n - base.lim, 0) * 7.90, 2)
+    from ativos, base;
+$$;
+revoke execute on function public.vagas_personal(uuid) from public, anon;
+grant execute on function public.vagas_personal(uuid) to authenticated;
