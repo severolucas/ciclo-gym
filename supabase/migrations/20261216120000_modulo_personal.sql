@@ -1,6 +1,6 @@
 -- Ciclo Gym · Módulo Personal: vínculos, convites, exercícios livres e acesso do personal aos dados do aluno
 --
--- ATENÇÃO: rascunho. NÃO aplicado no banco. Revisar e testar antes de rodar em produção.
+-- Testada no branch de teste do Supabase (modulo-personal-teste). NÃO aplicada em produção.
 -- Pré-requisito: 20261208180000_seguranca_permissoes e 20261208180100_seguranca_policies (PR #1, fechada sem merge).
 -- Confirmar se essas duas já foram aplicadas no banco antes de rodar esta.
 --
@@ -19,6 +19,12 @@ revoke update on public.perfis from authenticated;
 grant update (nome, foco, experiencia, dias_semana, local_treino, tempo_treino_min, unidade_peso,
               meta_agua_ml, tema, updated_at, semanas_ciclo_habitual, telefone, whatsapp, email_alternativo)
   on public.perfis to authenticated;
+
+-- Consentimentos novos do módulo personal (a regra de tipos antiga não os aceitava)
+alter table public.consentimentos drop constraint if exists consentimentos_tipo_check;
+alter table public.consentimentos add constraint consentimentos_tipo_check
+  check (tipo = any (array['dados_saude'::text, 'apple_saude'::text, 'health_connect'::text, 'termos'::text,
+                           'compartilhar:treinos'::text, 'compartilhar:saude'::text]));
 
 -- ---------------------------------------------------------------------------
 -- 2) Vínculo personal–aluno

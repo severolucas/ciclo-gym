@@ -1,6 +1,12 @@
 # Módulo Personal
 
-Estado: **rascunho**. A migração existe, mas não foi aplicada no banco nem testada contra um banco real.
+Estado: **banco testado** no branch `modulo-personal-teste` do Supabase. Não aplicado em produção.
+
+Testes feitos no branch: convite criado e aceito; convite não reutilizável; personal lê a aluna vinculada; personal não lê check-ins sem consentimento de saúde e lê com consentimento; aluna não consegue se tornar personal.
+
+Achados desses testes:
+- A regra de tipos de `consentimentos` não aceitava os tipos novos. Corrigido na migração.
+- Em produção, `authenticated` tem UPDATE de tabela em `perfis`, então a restrição de `e_personal` ainda não vale lá. Esta migração corrige isso ao ser aplicada.
 
 ## Decisões fechadas
 
