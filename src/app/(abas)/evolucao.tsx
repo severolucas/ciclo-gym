@@ -3,9 +3,10 @@ import { Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg';
 import { supabase } from '@/lib/supabase';
-import { ehPro, hojeISO, perfil, semaforoUltimos7, sessoesDaSemana, type Semaforo } from '@/lib/dados';
+import { ehPro, hojeISO, perfil, semaforoUltimos7, sessoesDaSemana, usuarioId, type Semaforo } from '@/lib/dados';
+import { listarMedidas, type MedidaRegistrada } from '@/lib/medidas';
 import { cor, fonte, texto } from '@/lib/tema';
-import { Cartao, Dica, PontoSemaforo, Resumo, Segmento, T, Tela } from '@/components/ui';
+import { Botao, Cartao, Dica, PontoSemaforo, Resumo, Segmento, T, Tela } from '@/components/ui';
 
 type Medida = 'peso_kg' | 'cintura_cm' | 'sono_h' | 'fc_repouso';
 const MEDIDAS: { v: Medida; t: string; u: string }[] = [
@@ -20,11 +21,13 @@ export default function Evolucao() {
   const [medida, setMedida] = useState<Medida>('peso_kg');
   const [serie, setSerie] = useState<{ data: string; v: number }[]>([]);
   const [pro, setPro] = useState(false);
+  const [medicoes, setMedicoes] = useState<MedidaRegistrada[]>([]);
 
   useFocusEffect(useCallback(() => {
     (async () => {
-      const [ss, p, s7, isPro] = await Promise.all([sessoesDaSemana(), perfil(), semaforoUltimos7(), ehPro()]);
+      const [ss, p, s7, isPro, uid] = await Promise.all([sessoesDaSemana(), perfil(), semaforoUltimos7(), ehPro(), usuarioId()]);
       setTreinos(ss.length); setMeta(p?.dias_semana ?? 3); setSem7(s7); setPro(isPro);
+      if (uid) setMedicoes(await listarMedidas(uid).catch(() => []));
     })();
   }, []));
 
@@ -75,6 +78,21 @@ export default function Evolucao() {
             <Grafico pontos={serie.map((x) => x.v)} />
           </>
         ) : <T v="pequeno">Ainda sem registros de {u.t.toLowerCase()}. Eles aparecem aqui a partir do check-in.</T>}
+      </Cartao>
+
+      <Cartao>
+        <T v="subtitulo">Medidas</T>
+        {medicoes.length === 0 ? (
+          <T v="pequeno">Nenhuma medição ainda. Registre peso e medidas para acompanhar aqui.</T>
+        ) : (
+          medicoes.slice(0, 5).map((m) => (
+            <View key={m.id} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 6 }}>
+              <T v="pequeno">{new Date(m.data + 'T12:00:00').toLocaleDateString('pt-BR')} · {m.origem === 'personal' ? 'personal' : 'aluno'}</T>
+              <T v="pequeno">{[m.peso_kg && `${m.peso_kg} kg`, m.cintura_cm && `cintura ${m.cintura_cm} cm`].filter(Boolean).join(' · ') || '—'}</T>
+            </View>
+          ))
+        )}
+        <Botao titulo="Registrar medidas" nivel="secundario" onPress={() => router.push('/ficha')} />
       </Cartao>
 
       {pro ? (

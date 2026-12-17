@@ -13,12 +13,13 @@ export default function Perfil() {
   const [serie, setSerie] = useState('');
   const [meta, setMeta] = useState('2,5');
   const [pro, setPro] = useState(false);
+  const [personal, setPersonal] = useState(false);
 
   useFocusEffect(useCallback(() => {
     (async () => {
       const [p, s, isPro, u] = await Promise.all([perfil(), serieAtiva(), ehPro(), supabase.auth.getUser()]);
       setNome(p?.nome ?? ''); setMeta(String((p?.meta_agua_ml ?? 2500) / 1000).replace('.', ','));
-      setSerie(s?.serie.nome ?? 'Nenhuma'); setPro(isPro); setEmail(u.data.user?.email ?? '');
+      setSerie(s?.serie.nome ?? 'Nenhuma'); setPro(isPro); setPersonal(!!(p as { e_personal?: boolean } | null)?.e_personal); setEmail(u.data.user?.email ?? '');
     })();
   }, []));
 
@@ -74,6 +75,7 @@ export default function Perfil() {
       <View style={{ gap: 6 }}>
         <T v="rotulo">Saúde</T>
         <Linha titulo="Medicamentos" onPress={() => router.push('/medicamentos')} />
+        {personal ? <Linha titulo="Meus alunos" onPress={() => router.push('/personal')} /> : null}
         <Linha titulo="Saúde (Health Connect)" valor={Platform.OS === 'android' ? undefined : 'só Android'} onPress={() => router.push('/saude')} />
       </View>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
