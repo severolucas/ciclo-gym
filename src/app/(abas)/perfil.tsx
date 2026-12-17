@@ -74,6 +74,7 @@ export default function Perfil() {
       <View style={{ gap: 6 }}>
         <T v="rotulo">Saúde</T>
         <Linha titulo="Medicamentos" onPress={() => router.push('/medicamentos')} />
+        <Linha titulo="Saúde (Health Connect)" valor={Platform.OS === 'android' ? undefined : 'só Android'} onPress={() => router.push('/saude')} />
       </View>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
         <Campo rotulo="Meta de água (litros)" value={meta} onChangeText={setMeta} onBlur={salvarMeta} keyboardType="decimal-pad" />
