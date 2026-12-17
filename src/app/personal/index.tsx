@@ -1,0 +1,83 @@
+import { useCallback, useState } from 'react';
+import { Alert, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { AlunoVinculado, inativarAluno, listarAlunos, minhasVagas, Vagas } from '@/lib/personal';
+import { Botao, Cabecalho, Cartao, Dica, T, Tela } from '@/components/ui';
+
+export default function Alunos() {
+  const [alunos, setAlunos] = useState<AlunoVinculado[]>([]);
+  const [vagas, setVagas] = useState<Vagas | null>(null);
+  const [erro, setErro] = useState<string | null>(null);
+  const [ocupado, setOcupado] = useState(false);
+
+  async function carregar() {
+    setErro(null);
+    const [lista, v] = await Promise.all([listarAlunos(), minhasVagas()]);
+    setAlunos(lista);
+    setVagas(v);
+  }
+
+  useFocusEffect(useCallback(() => {
+    carregar().catch(() => setErro('Não consegui carregar seus alunos agora.'));
+  }, []));
+
+  function confirmarInativar(aluno: AlunoVinculado) {
+    Alert.alert(
+      'Inativar aluna?',
+      `${aluno.nome} deixa de aparecer para você e a vaga volta para a cota do plano. Ela continua com a própria conta.`,
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Inativar',
+          style: 'destructive',
+          onPress: async () => {
+            setOcupado(true);
+            try {
+              await inativarAluno(aluno.vinculo_id);
+              await carregar();
+            } catch {
+              setErro('Não consegui inativar agora. Tente de novo.');
+            } finally {
+              setOcupado(false);
+            }
+          },
+        },
+      ],
+    );
+  }
+
+  const noLimite = !!vagas && vagas.alunos_ativos >= vagas.limite_plano;
+
+  return (
+    <Tela rodape={<Botao titulo="Convidar aluna" nivel="principal" grande onPress={() => router.push('/personal/convite')} />}>
+      <Cabecalho titulo="Minhas alunas" subtitulo={vagas ? `${vagas.alunos_ativos} de ${vagas.limite_plano} vagas do plano` : undefined} voltar={() => router.back()} />
+
+      {noLimite ? (
+        <Dica
+          titulo="Você está no limite do plano"
+          texto={`Cada aluna a mais custa R$ 7,90 por mês, cobrado na próxima cobrança. Hoje são ${vagas?.extras ?? 0} extra(s), ou R$ ${(vagas?.custo_extra_mensal ?? 0).toFixed(2).replace('.', ',')} por mês.`}
+          nota="Inativar uma aluna libera a vaga e reduz a cobrança extra."
+        />
+      ) : null}
+
+      {erro ? <T v="rotulo" style={{ color: '#E06060', marginBottom: 12 }}>{erro}</T> : null}
+
+      {alunos.length === 0 ? (
+        <Cartao>
+          <T v="titulo">Nenhuma aluna ainda</T>
+          <T v="corpo">Convide uma aluna pelo link. Ela cria a própria conta e escolhe o que compartilhar.</T>
+        </Cartao>
+      ) : null}
+
+      {alunos.map((a) => (
+        <Cartao key={a.vinculo_id} style={{ marginBottom: 10 }}>
+          <T v="titulo">{a.nome}</T>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
+            <T v="rotulo">Desde {new Date(a.desde).toLocaleDateString('pt-BR')}</T>
+            <Botao titulo="Inativar" nivel="discreto" desativado={ocupado} onPress={() => confirmarInativar(a)} />
+          </View>
+        </Cartao>
+      ))}
+    </Tela>
+  );
+}
