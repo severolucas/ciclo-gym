@@ -16,7 +16,6 @@ export default function AceitarConvite() {
   const [escolhidos, setEscolhidos] = useState<string[]>(['compartilhar:treinos']);
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
-  const [feito, setFeito] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setLogado(!!data.session));
@@ -31,28 +30,13 @@ export default function AceitarConvite() {
     setOcupado(true);
     try {
       await aceitarConvite(String(token), escolhidos);
-      setFeito(true);
+      router.replace('/ficha');
     } catch (e: any) {
       const msg = String(e?.message ?? '');
       setErro(msg.includes('inválido') ? 'Esse convite não vale mais. Peça um novo ao seu personal.' : 'Não consegui aceitar agora. Tente de novo.');
     } finally {
       setOcupado(false);
     }
-  }
-
-  if (feito) {
-    return (
-      <Tela>
-        <Cabecalho titulo="Pronto" />
-        <Cartao>
-          <T v="titulo">Você entrou como aluna</T>
-          <T v="corpo">Seu personal já pode montar seus treinos. Você pode mudar o que compartilha a qualquer momento.</T>
-        </Cartao>
-        <View style={{ marginTop: 16 }}>
-          <Botao titulo="Ir para o início" nivel="principal" grande onPress={() => router.replace('/')} />
-        </View>
-      </Tela>
-    );
   }
 
   return (

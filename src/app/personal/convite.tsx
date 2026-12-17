@@ -32,19 +32,19 @@ export default function Convite() {
   async function enviar() {
     if (!link) return;
     await Share.share({
-      message: `Oi! Use este link para entrar no Ciclo Gym como minha aluna: ${link}`,
+      message: `Oi! Use este link para entrar no Ciclo Gym como meu aluno: ${link}`,
     });
   }
 
   return (
     <Tela>
-      <Cabecalho titulo="Convidar aluna" subtitulo="O link vale por 7 dias" voltar={() => router.back()} />
+      <Cabecalho titulo="Convidar aluno" subtitulo="O link vale por 7 dias" voltar={() => router.back()} />
 
       {proximaCusta ? (
         <Dica
-          titulo="Esta aluna tem custo extra"
-          texto="Você já está com as 8 vagas do plano. Ela entra e cada aluna a mais custa R$ 7,90 por mês, cobrado na próxima cobrança."
-          nota="Se inativar uma aluna antes, a vaga volta para a cota do plano."
+          titulo="Este aluno tem custo extra"
+          texto="Você já está com as 8 vagas do plano. Ele entra e cada aluno a mais custa R$ 7,90 por mês, cobrado na próxima cobrança."
+          nota="Se inativar um aluno antes, a vaga volta para a cota do plano."
         />
       ) : null}
 

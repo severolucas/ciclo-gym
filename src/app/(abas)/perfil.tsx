@@ -75,7 +75,7 @@ export default function Perfil() {
       <View style={{ gap: 6 }}>
         <T v="rotulo">Saúde</T>
         <Linha titulo="Medicamentos" onPress={() => router.push('/medicamentos')} />
-        {personal ? <Linha titulo="Minhas alunas" onPress={() => router.push('/personal')} /> : null}
+        {personal ? <Linha titulo="Meus alunos" onPress={() => router.push('/personal')} /> : null}
         <Linha titulo="Saúde (Health Connect)" valor={Platform.OS === 'android' ? undefined : 'só Android'} onPress={() => router.push('/saude')} />
       </View>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>

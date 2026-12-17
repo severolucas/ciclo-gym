@@ -15,7 +15,7 @@ export type AlunoVinculado = {
   desde: string;
 };
 
-/** Quantas alunas o personal tem, o limite do plano e o custo extra atual. */
+/** Quantos alunos o personal tem, o limite do plano e o custo extra atual. */
 export async function minhasVagas(): Promise<Vagas> {
   const { data, error } = await supabase.rpc('vagas_personal');
   if (error) throw error;
@@ -28,7 +28,7 @@ export async function minhasVagas(): Promise<Vagas> {
   };
 }
 
-/** Alunas com vínculo ativo com este personal. */
+/** Alunos com vínculo ativo com este personal. */
 export async function listarAlunos(): Promise<AlunoVinculado[]> {
   const uid = await usuarioId();
   if (!uid) return [];
@@ -42,7 +42,7 @@ export async function listarAlunos(): Promise<AlunoVinculado[]> {
   return (data ?? []).map((v: any) => ({
     vinculo_id: v.id,
     aluno_id: v.aluno_id,
-    nome: v.aluno?.nome || 'Aluna sem nome',
+    nome: v.aluno?.nome || 'Aluno sem nome',
     desde: v.criado_em,
   }));
 }
@@ -58,13 +58,13 @@ export function linkDoConvite(token: string) {
   return `ciclogym://convite/${encodeURIComponent(token)}`;
 }
 
-/** Inativa a aluna: encerra o vínculo e libera a vaga na cota. */
+/** Inativa o aluno: encerra o vínculo e libera a vaga na cota. */
 export async function inativarAluno(vinculoId: string) {
   const { error } = await supabase.rpc('encerrar_vinculo', { p_vinculo: vinculoId });
   if (error) throw error;
 }
 
-/** A aluna aceita o convite e escolhe o que compartilhar com o personal. */
+/** O aluno aceita o convite e escolhe o que compartilhar com o personal. */
 export async function aceitarConvite(token: string, tipos: string[]) {
   const { error } = await supabase.rpc('aceitar_convite', { p_token: token, p_tipos: tipos });
   if (error) throw error;

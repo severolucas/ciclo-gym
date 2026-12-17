@@ -23,8 +23,8 @@ export default function Alunos() {
 
   function confirmarInativar(aluno: AlunoVinculado) {
     Alert.alert(
-      'Inativar aluna?',
-      `${aluno.nome} deixa de aparecer para você e a vaga volta para a cota do plano. Ela continua com a própria conta.`,
+      'Inativar aluno?',
+      `${aluno.nome} deixa de aparecer para você e a vaga volta para a cota do plano. Ele continua com a própria conta.`,
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -49,14 +49,14 @@ export default function Alunos() {
   const noLimite = !!vagas && vagas.alunos_ativos >= vagas.limite_plano;
 
   return (
-    <Tela rodape={<Botao titulo="Convidar aluna" nivel="principal" grande onPress={() => router.push('/personal/convite')} />}>
-      <Cabecalho titulo="Minhas alunas" subtitulo={vagas ? `${vagas.alunos_ativos} de ${vagas.limite_plano} vagas do plano` : undefined} voltar={() => router.back()} />
+    <Tela rodape={<Botao titulo="Convidar aluno" nivel="principal" grande onPress={() => router.push('/personal/convite')} />}>
+      <Cabecalho titulo="Meus alunos" subtitulo={vagas ? `${vagas.alunos_ativos} de ${vagas.limite_plano} vagas do plano` : undefined} voltar={() => router.back()} />
 
       {noLimite ? (
         <Dica
           titulo="Você está no limite do plano"
-          texto={`Cada aluna a mais custa R$ 7,90 por mês, cobrado na próxima cobrança. Hoje são ${vagas?.extras ?? 0} extra(s), ou R$ ${(vagas?.custo_extra_mensal ?? 0).toFixed(2).replace('.', ',')} por mês.`}
-          nota="Inativar uma aluna libera a vaga e reduz a cobrança extra."
+          texto={`Cada aluno a mais custa R$ 7,90 por mês, cobrado na próxima cobrança. Hoje são ${vagas?.extras ?? 0} extra(s), ou R$ ${(vagas?.custo_extra_mensal ?? 0).toFixed(2).replace('.', ',')} por mês.`}
+          nota="Inativar um aluno libera a vaga e reduz a cobrança extra."
         />
       ) : null}
 
@@ -64,8 +64,8 @@ export default function Alunos() {
 
       {alunos.length === 0 ? (
         <Cartao>
-          <T v="titulo">Nenhuma aluna ainda</T>
-          <T v="corpo">Convide uma aluna pelo link. Ela cria a própria conta e escolhe o que compartilhar.</T>
+          <T v="titulo">Nenhum aluno ainda</T>
+          <T v="corpo">Convide um aluno pelo link. Ele cria a própria conta e escolhe o que compartilhar, e preenche a ficha.</T>
         </Cartao>
       ) : null}
 
@@ -74,7 +74,10 @@ export default function Alunos() {
           <T v="titulo">{a.nome}</T>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
             <T v="rotulo">Desde {new Date(a.desde).toLocaleDateString('pt-BR')}</T>
-            <Botao titulo="Inativar" nivel="discreto" desativado={ocupado} onPress={() => confirmarInativar(a)} />
+            <View style={{ flexDirection: 'row', gap: 16 }}>
+              <Botao titulo="Ficha" nivel="discreto" onPress={() => router.push({ pathname: '/ficha', params: { alunoId: a.aluno_id } })} />
+              <Botao titulo="Inativar" nivel="discreto" desativado={ocupado} onPress={() => confirmarInativar(a)} />
+            </View>
           </View>
         </Cartao>
       ))}
