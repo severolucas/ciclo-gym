@@ -24,6 +24,17 @@ const PERMISSOES: Permission[] = TIPOS_SAUDE.map((t) => ({ accessType: 'read', r
 
 const DIA_MS = 24 * 60 * 60 * 1000;
 
+// Consentimento do próprio app, separado da permissão do Android. Sem ele, nada é lido.
+const CHAVE_CONSENTIMENTO = 'saude_consentimento_v1';
+
+export function consentimentoSaude(): boolean {
+  return localStorage.getItem(CHAVE_CONSENTIMENTO) === '1';
+}
+
+export function definirConsentimentoSaude(aceito: boolean) {
+  localStorage.setItem(CHAVE_CONSENTIMENTO, aceito ? '1' : '0');
+}
+
 // Disponível só no Android com o Health Connect instalado e atualizado.
 export async function saudeDisponivel(): Promise<'ok' | 'indisponivel' | 'atualizar'> {
   if (Platform.OS !== 'android') return 'indisponivel';
