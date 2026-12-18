@@ -20,11 +20,28 @@ workflows:
         PACKAGE_NAME: app.ciclogym
     triggering:
       events: []   # só monta quando alguém manda montar
+    cache:
+      cache_paths:
+        - $HOME/.npm
+        - $HOME/.gradle/caches
+        - $HOME/.gradle/wrapper
     scripts:
       - name: Instalar pacotes
         script: npm ci
       - name: Gerar o projeto Android (Expo, sem ios)
         script: npx expo prebuild --platform android --no-install
+      - name: Ajustar o Gradle e gerar só arm64
+        script: |
+          # Mais rápido: compila em paralelo e reaproveita o cache do Gradle.
+          cat >> android/gradle.properties <<'EOF2'
+
+          org.gradle.parallel=true
+          org.gradle.caching=true
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g
+          # Só arm64: todo celular Android vendido de uns anos para cá tem processador 64 bits,
+          # e o Google Play exige código 64 bits. Corta o tempo de compilação das outras arquiteturas.
+          reactNativeArchitectures=arm64-v8a
+          EOF2
       - name: Ligar a assinatura da chave de envio ao gradle
         script: |
           cat >> android/app/build.gradle <<'EOF'
